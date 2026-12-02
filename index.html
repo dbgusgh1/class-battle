@@ -241,7 +241,7 @@
 <div id="app"></div>
 <div id="err"></div>
 <script>
-/* 수정본 v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
+/* 수정본 v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
 /* =====================================================================
    ① 설정 — 다른 선생님께 공유할 때는 이 블록만 바꾸면 됩니다.
    ===================================================================== */
@@ -408,6 +408,16 @@ function genCode(){ const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(le
 function baseUrl(){ return location.origin + location.pathname; }
 function teamUrl(i){ return `${baseUrl()}?room=${S.code}&pass=${encodeURIComponent(S.pass)}&team=${i}`; }
 function projUrl(){ return `${baseUrl()}?room=${S.code}&pass=${encodeURIComponent(S.pass)}&view=projector`; }
+function saveLastRoom(code,pass){ try{ localStorage.setItem('cb_lastRoom', JSON.stringify({code,pass,className:(S.meta&&S.meta.className)||S.ui.className||'',at:Date.now()})); }catch(_){} }
+function lastRoom(){ try{ return JSON.parse(localStorage.getItem('cb_lastRoom')||'null'); }catch(_){ return null; } }
+async function teacherReopen(){
+  const code=(S.ui.reCode||'').trim().toUpperCase(), pass=(S.ui.rePass||'').trim();
+  if(!code){ alert('다시 열 방의 방 코드를 입력해 주세요.'); return; }
+  if(!/^[A-Z2-9]{6}$/.test(code)){ alert('방 코드를 다시 확인하세요.\n영어 대문자·숫자 6자리입니다. (숫자 0·1, 영어 O·I는 쓰지 않아요)'); return; }
+  if(!pass){ alert('그 방의 방 비밀번호를 입력해 주세요.'); return; }
+  if(prompt('교사 비밀번호')!==CONFIG.teacherPassword){ alert('교사 비밀번호가 올바르지 않습니다.'); return; }
+  await joinRoom(code,pass,'teacher');
+}
 function actor(){ return S.role==='staff' ? `스태프 ${S.staff}` : '교사'; }
 function staffTeams(letter){ const n=teamCount(), h=Math.ceil(n/2); const all=teamIdx(); return letter==='A'?all.slice(0,h):all.slice(h); }
 function reqTeam(p){ return p.type==='attack'?p.from:p.team; }
@@ -440,7 +450,7 @@ async function createRoom(){
   const code=genCode();
   const teams={}; for(let i=1;i<=n;i++) teams[tkey(i)]=newTeam();
   await db.ref('rooms/'+code).set({ meta:{ pass, teamCount:n, className:S.ui.className||'', status:'playing', lock:true, staffPin:String(Math.floor(1000+Math.random()*9000)), quizEvery:QUIZ_EVERY_DEFAULT, createdAt:firebase.database.ServerValue.TIMESTAMP }, teams });
-  S.code=code; S.pass=pass; S.role='teacher'; S.view='teacher';
+  S.code=code; S.pass=pass; S.role='teacher'; S.view='teacher'; saveLastRoom(code,pass);
   sessionStorage.setItem('cb_session', JSON.stringify({code,pass,role:'teacher'}));
   subscribe();
 }
@@ -460,7 +470,7 @@ async function joinRoom(code, pass, role, team, pin){
     const c=db.ref('rooms/'+code+'/teams/'+tkey(S.team)+'/connected'); c.onDisconnect().set(false); c.set(true); }
   else if(role==='projector'){ S.view='projector'; }
   else if(role==='staff'){ const l=String(team||'').toUpperCase(); if(!meta.staffPin || String(pin||'')!==String(meta.staffPin) || !['A','B'].includes(l)){ alert('스태프 링크가 올바르지 않습니다. 선생님께 스태프 QR을 다시 받아 주세요.'); S.code=null; S.role=null; return false; } S.staff=l; S.view='staff'; }
-  else { S.view='teacher'; }
+  else { S.view='teacher'; saveLastRoom(code,pass); }
   sessionStorage.setItem('cb_session', JSON.stringify({code,pass,role,team:role==='staff'?S.staff:S.team,pin:role==='staff'?pin:undefined}));
   subscribe(); return true;
 }
@@ -803,7 +813,7 @@ function renderHome(){
   <div class="card"><h2>교사</h2>
     <details ${S.ui.teacherOpen?'open':''}><summary>교사 메뉴 열기</summary>
     <div style="margin-top:10px"><h3>새 방 만들기</h3><div class="grid g3"><input placeholder="학급 (예: 1-3)" data-in="className" value="${esc(S.ui.className)}"><select data-in="newTeams">${Array.from({length:MAX_TEAMS-MIN_TEAMS+1},(_,i)=>i+MIN_TEAMS).map(n=>`<option value="${n}" ${S.ui.newTeams==n?'selected':''}>${n}팀</option>`).join('')}</select><input placeholder="방 비밀번호" data-in="newPass" value="${esc(S.ui.newPass)}"></div><div style="margin-top:8px"><button class="btn-blue" data-a="createRoom">방 만들기</button></div>
-    <h3>기존 방 다시 열기</h3><div class="muted">위의 방 코드·비밀번호 칸에 입력한 뒤 누르세요.</div><div style="margin-top:6px"><button data-a="joinTeacher">교사로 들어가기</button></div></div></details></div></div>
+    <h3>기존 방 다시 열기</h3>${(()=>{ const r=lastRoom(); return r&&r.code?`<div class="row" style="margin-bottom:6px"><span class="muted">최근 방:</span><button class="sm" data-a="useLast">${esc(r.className?r.className+' · ':'')}${esc(r.code)} 불러오기</button></div>`:''; })()}<div class="grid g2"><input placeholder="방 코드 (예: AB3K7P)" data-in="reCode" value="${esc(S.ui.reCode||'')}" style="text-transform:uppercase" aria-label="다시 열 방 코드"><input placeholder="방 비밀번호" data-in="rePass" value="${esc(S.ui.rePass||'')}" aria-label="다시 열 방 비밀번호"></div><div style="margin-top:8px"><button class="btn-blue" data-a="joinTeacher">교사로 들어가기</button></div><div class="muted" style="margin-top:4px">방 코드와 방 비밀번호를 넣고 누르면, 마지막에 교사 비밀번호를 물어봐요.</div></div></details></div></div>
   <div class="muted center">인터넷 연결 필요 · 같은 주소를 교사·관전자·학생이 모두 사용합니다</div>`;
 }
 
@@ -967,7 +977,8 @@ document.addEventListener('click', async e=>{
       case 'createRoom': await createRoom(); break;
       case 'joinStudent': await joinRoom(S.ui.joinCode,S.ui.joinPass,'student',S.ui.joinTeam); break;
       case 'joinProjector': await joinRoom(S.ui.joinCode,S.ui.joinPass,'projector'); break;
-      case 'joinTeacher': if(prompt('교사 비밀번호')!==CONFIG.teacherPassword){ alert('비밀번호가 올바르지 않습니다.'); break; } await joinRoom(S.ui.joinCode,S.ui.joinPass,'teacher'); break;
+      case 'joinTeacher': await teacherReopen(); break;
+      case 'useLast': { const r=lastRoom(); if(r){ S.ui.reCode=r.code; S.ui.rePass=r.pass||''; S.ui.teacherOpen=true; render(); } break; }
       case 'fullscreen': toggleFullscreen(); break;
       case 'still': S.ui.still=!S.ui.still; try{ localStorage.setItem('cb_still', S.ui.still?'1':''); }catch(_){} render(); break;
       case 'leave': if(S.role!=='teacher' || confirm('교사 화면에서 나갈까요? (방은 유지되며, 방 코드와 비밀번호로 다시 들어올 수 있습니다)')) leave(); break;
