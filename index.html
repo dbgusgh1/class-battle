@@ -248,7 +248,7 @@
 <div id="app"></div>
 <div id="err"></div>
 <script>
-/* 수정본 v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
+/* 수정본 v8.7 (2026-12-02): 건강 퀴즈 정답 시 자원 +1 / v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
 /* =====================================================================
    ① 설정 — 다른 선생님께 공유할 때는 이 블록만 바꾸면 됩니다.
    ===================================================================== */
@@ -305,7 +305,8 @@ const ATTACK_FAIL_RES = 3;      // 공격 실패 시 공격한 팀 자원 -3
 const MAX_REROLL = 2;           // 미니게임 다시 뽑기 최대 횟수 (공격 1번당)
 const EVENT_DELAY_MIN = 5;      // '○분 뒤 시작' 버튼의 분
 const QUIZ_EVERY_DEFAULT = 8;   // 운동 기록 몇 번마다 건강 퀴즈 (교사 화면에서 변경)
-const QUIZ_WRONG_WAIT = 10;     // 퀴즈 틀리면 몇 초 뒤 새 문제
+const QUIZ_WRONG_WAIT = 10;     // 퀴즈 틀리면 몇 초 뒤 새 문제 (그동안 운동도 못 함)
+const QUIZ_REWARD = 1;          // 퀴즈 맞히면 자원 +1
 const FAIRPLAY_RES = 2;         // 페어플레이 카드 보상 자원
 const FAIRPLAY_REASONS = ['정직한 기록','친구 격려','깨끗한 승복','안전 지키기'];
 const EVENT_PRESETS = [
@@ -565,9 +566,9 @@ async function answerQuiz(choice){
   const Q=QUIZ[qz.q]; if(!Q) { await txTeam(S.team,x=>{ x.quiz=null; }); return; }
   const ok = choice===Q.a;
   await txTeam(S.team,x=>{ if(!x.quiz || x.quiz.q!==qz.q) return false; x.quizSeen=x.quizSeen||{}; x.quizSeen[qz.q]=true;
-    if(ok){ x.quizRight=(x.quizRight||0)+1; x.quiz=null; }
+    if(ok){ x.quizRight=(x.quizRight||0)+1; x.quiz=null; x.resource=(x.resource||0)+QUIZ_REWARD; }
     else { x.quizWrong=(x.quizWrong||0)+1; x.quiz={q:pickQuiz(x), at:now(), lockUntil:now()+QUIZ_WRONG_WAIT*1000, prev:{q:qz.q}}; } });
-  if(ok){ log(`팀 ${S.team}: 건강 퀴즈 정답 → 운동 다시 시작`); tlog(S.team,`건강 퀴즈 정답! (${Q.q})`); flash('정답! 운동을 다시 시작해요'); }
+  if(ok){ log(`팀 ${S.team}: 건강 퀴즈 정답 → 자원 +${QUIZ_REWARD}, 운동 다시 시작`); tlog(S.team,`건강 퀴즈 정답! 자원 +${QUIZ_REWARD} (${Q.q})`); flash(`정답! 자원 +${QUIZ_REWARD}, 운동 다시 시작`); }
   else { log(`팀 ${S.team}: 건강 퀴즈 오답`); tlog(S.team,`건강 퀴즈 오답 · 정답: ${Q.o[Q.a]}`); flash(`아쉬워요! ${QUIZ_WRONG_WAIT}초 뒤 새 문제`); }
 }
 function requestAllClear(){
@@ -843,7 +844,7 @@ function quizCard(t){
   const lock=Math.max(0,Math.ceil(((qz.lockUntil||0)-now())/1000));
   const prev=qz.prev&&QUIZ[qz.prev.q];
   return `<div class="quiz" role="region" aria-label="건강 퀴즈"><div class="qh">${ic('heart',28)} 건강 퀴즈 타임!</div>
-    <div class="muted" style="color:#5E3E99;font-weight:700">운동하는 친구 말고, 옆에서 돕는 친구가 풀어요. 맞혀야 운동을 다시 할 수 있어요.</div>
+    <div class="muted" style="color:#5E3E99;font-weight:700">운동하는 친구 말고, 옆에서 돕는 친구가 풀어요.<br>맞히면 <b>자원 +${QUIZ_REWARD}</b>, 운동 다시 시작! · 틀리면 ${QUIZ_WRONG_WAIT}초 동안 기다렸다가 새 문제를 또 풀어야 해요.</div>
     ${prev?`<div class="prev">앞 문제 정답: <b>${esc(prev.o[prev.a])}</b><br>${esc(prev.e)}</div>`:''}
     <div class="qq">Q. ${esc(Q.q)}</div>
     <div class="qo">${Q.o.map((o,k)=>`<button data-a="quiz" data-k="${k}" ${lock?'disabled':''}>${k+1}. ${esc(o)}</button>`).join('')}</div>
