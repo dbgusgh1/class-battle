@@ -142,6 +142,12 @@
   body.fs .brand h1{font-size:22px}
   body.fs .center.muted{display:none}
   @media (display-mode: standalone){ body{padding-top:env(safe-area-inset-top)} }
+  /* v8.5: 관전자 상단 교실 배치도 */
+  .topmap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto}
+  .topmap .desk{background:#fff;color:var(--ink);font-family:"Jua",sans-serif;font-size:22px;padding:4px 30px;border-radius:999px}
+  .topmap .seats{display:grid;gap:10px}
+  .topmap .seat{font-family:"Jua",sans-serif;font-size:30px;line-height:1.1;padding:10px 30px;border-radius:16px;border:3px solid #fff;box-shadow:0 3px 0 rgba(58,42,30,.25);text-align:center}
+  .asbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:2px dashed var(--line)}
   /* v8: 이벤트·퀴즈·스태프·체력 요소 */
   .ev-banner{border-radius:24px;padding:16px 22px;margin-bottom:14px;background:#3A2A1E;color:#fff;display:flex;flex-direction:column;gap:6px}
   .ev-banner .t{font-family:"Jua",sans-serif;font-size:40px;line-height:1.1;color:#FFD979}
@@ -241,7 +247,7 @@
 <div id="app"></div>
 <div id="err"></div>
 <script>
-/* 수정본 v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
+/* 수정본 v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
 /* =====================================================================
    ① 설정 — 다른 선생님께 공유할 때는 이 블록만 바꾸면 됩니다.
    ===================================================================== */
@@ -436,7 +442,7 @@ let mineBusy = false;     // 처리 중인 운동 버튼 (연타 방지)
 function fmt(ts){ const d=new Date(ts||now()); return d.toTimeString().slice(0,5); }
 
 /* ---------- 쓰기 헬퍼 ---------- */
-function log(text){ roomRef('logs').push({text, ts:firebase.database.ServerValue.TIMESTAMP}); }
+function log(text){ if(S.role==='teacher' && S.view==='student') text+=' (교사 조작)'; roomRef('logs').push({text, ts:firebase.database.ServerValue.TIMESTAMP}); }
 function addEvent(text){ roomRef('events').push({text, ts:firebase.database.ServerValue.TIMESTAMP}); }
 function tlog(i,text){ roomRef('teamLogs/'+tkey(i)).push({text, ts:firebase.database.ServerValue.TIMESTAMP}); }
 function txTeam(i, fn){ return roomRef('teams/'+tkey(i)).transaction(t=>{ t=t||newTeam(); const r=fn(t); return r===false?undefined:t; }); }
@@ -487,7 +493,7 @@ function subscribe(){
   on(roomRef('event'), s=>{ S.event=s.val(); });
   on(roomRef('logs').limitToLast(80), s=>{ const a=[]; s.forEach(c=>{a.push(c.val());}); S.logs=a.reverse(); });
   on(roomRef('events').limitToLast(40), s=>{ const a=[]; s.forEach(c=>{a.push(c.val());}); S.events=a.reverse(); });
-  if(S.role==='student') on(roomRef('teamLogs/'+tkey(S.team)).limitToLast(40), s=>{ const a=[]; s.forEach(c=>{a.push(c.val());}); S.teamLogs=a.reverse(); });
+  if(S.view==='student' && S.team) on(roomRef('teamLogs/'+tkey(S.team)).limitToLast(40), s=>{ const a=[]; s.forEach(c=>{a.push(c.val());}); S.teamLogs=a.reverse(); });
   render();
 }
 
@@ -773,6 +779,8 @@ function rankRows(){ const medals=['#F2B33D','#D9D2C8','#E3A77A'];
 function newsBox(list,n){ const arr=list.slice(0,n||8); if(!arr.length) return '<div class="muted">아직 소식이 없어요</div>';
   const col=x=>/공격|⚔/.test(x)?'#E0563E':/방어|🛡/.test(x)?'#3F7FC4':/박스|🎁|AMAZING|✨/.test(x)?'#D9982B':/정지|⏱/.test(x)?'#8A63C9':'#4E9F5B';
   return `<div class="news">${arr.map(l=>`<div><i style="background:${col(l.text)}"></i><span><span class="muted">${fmt(l.ts)}</span> ${esc(String(l.text).replace(/^[^\p{L}\p{N}]+/u,''))}</span></div>`).join('')}</div>`; }
+function topMap(){ const n=teamCount();
+  return `<div class="topmap" aria-label="교실 팀 배치도"><div class="desk">교탁</div><div class="seats" style="grid-template-columns:repeat(${n<=4?2:3},1fr)">${teamIdx().map(i=>`<div class="seat" style="background:${TEAM_COLORS[i-1]};color:${i===4?'#3A2A1E':'#fff'}">팀 ${i}</div>`).join('')}</div></div>`; }
 function classroomMap(){ const n=teamCount(); return `<div class="map"><div class="desk">[교탁]</div><div class="seats" style="grid-template-columns:repeat(${n<=4?2:3},1fr)">${teamIdx().map(i=>`<div class="seat" style="background:${TEAM_BG[i-1]};color:${TEAM_COLORS[i-1]}">팀 ${i}</div>`).join('')}</div><div class="muted">교실 팀 배치 안내도</div></div>`; }
 function logBox(list,icon){ if(!list.length) return `<div class="log"><div class="muted">기록 없음</div></div>`; return `<div class="log">${list.map(l=>`<div>${icon||'•'} <span class="muted">${fmt(l.ts)}</span> ${esc(l.text)}</div>`).join('')}</div>`; }
 function boxLegend(){ return `<div class="info" style="margin-top:8px"><b>🎁 히든랜덤박스 종류</b><br>${Object.entries(BOX).map(([k,b])=>`${k}. <b>${b.name}</b> — ${b.desc}`).join('<br>')}</div>`; }
@@ -790,19 +798,19 @@ function modal(){
     return `<div class="modal"><div class="box"><div class="muted">히든랜덤박스 · 팀 ${m.team}</div><h2 style="margin:6px 0">${m.type==='swap'?'✨ AMAZING':'⏱️ UNBELIEVABLE'}</h2><p style="font-size:14px">${m.type==='swap'?`팀 ${m.team}이(가) 지목한 상대 팀을 선택하세요. 두 팀의 자원이 서로 바뀝니다.`:`팀 ${m.team}이(가) 지목한 상대 팀을 선택하세요. 그 팀은 3분간 자원 생산이 정지됩니다.`}</p><div class="row" style="justify-content:center">${others.map(i=>`<button class="lg" style="border-color:${TEAM_COLORS[i-1]};color:${TEAM_COLORS[i-1]}" data-a="modalPick" data-i="${i}">팀 ${i}</button>`).join('')}</div><div style="margin-top:10px"><button class="sm" data-a="modalClose">나중에 직접 처리</button></div></div></div>`;
   }
   if(S.role==='student' && evLive()){ const ev=S.event; return `<div class="modal evmodal"><div class="box"><div style="font-weight:900;color:#FFB59E">깜짝 이벤트!</div><h2>${esc(ev.title)}</h2>${ev.desc?`<p style="font-size:20px;line-height:1.5">${esc(ev.desc)}</p>`:''}<div class="row" style="justify-content:center">${EVENT_REWARDS.map((r,k)=>`<span class="badge" style="background:rgba(255,255,255,.15);color:#fff">${k+1}위${k===3?' 이하':''} · ${r}</span>`).join('')}</div><p class="muted" style="color:#E9D8C8;margin-top:12px">이벤트가 끝나면 선생님이 순위를 정해요. 그동안 운동 기록은 멈춰요.</p></div></div>`; }
-  if(S.role==='student'){
+  if(S.view==='student'){
     const b=S.boxes[tkey(S.team)];
-    if(b && S.ui.dismissedBox!==b.ts) return `<div class="modal"><div class="box"><div class="muted">히든랜덤박스 결과</div><div>팀 ${S.team}</div><h2 style="margin:8px 0">${esc(b.title)} 당첨!</h2><button class="btn-purple" data-a="dismissBox" data-ts="${b.ts}">확인</button></div></div>`;
+    if(S.role==='student' && b && S.ui.dismissedBox!==b.ts) return `<div class="modal"><div class="box"><div class="muted">히든랜덤박스 결과</div><div>팀 ${S.team}</div><h2 style="margin:8px 0">${esc(b.title)} 당첨!</h2><button class="btn-purple" data-a="dismissBox" data-ts="${b.ts}">확인</button></div></div>`;
     if(S.ui.popupGame) return `<div class="modal"><div class="box"><h2>이번 미니게임</h2><div style="font-size:22px;font-weight:800;margin:10px 0">${esc(S.ui.popupGame)}</div><div class="muted" style="margin-bottom:12px">미니게임을 한 뒤 스태프나 선생님이 판정해요.<br><b>성공</b>: 상대 HP −${ATTACK_HP_DAMAGE} (방어권이 있으면 막힘) · <b>실패</b>: 상대 HP −${ATTACK_FAIL_HP}, 우리 자원 −${ATTACK_FAIL_RES}<br>(다시 뽑기는 상대 팀당 최대 3번)</div><div class="row" style="justify-content:center"><button class="btn-red" data-a="confirmAttack">이 미니게임으로 팀 ${S.ui.popupTarget} 공격 요청</button>${(S.ui.rolls[S.ui.popupTarget]||{}).count<3?`<button data-a="reroll" data-i="${S.ui.popupTarget}">다시 뽑기</button>`:''}<button data-a="cancelPopup">취소</button></div></div></div>`;
-    if(S.meta && S.meta.status==='ended') return `<div class="modal"><div class="box"><h2>🏁 게임 종료</h2><p>선생님이 게임을 종료했습니다. 수고했어요!</p></div></div>`;
+    if(S.role==='student' && S.meta && S.meta.status==='ended') return `<div class="modal"><div class="box"><h2>🏁 게임 종료</h2><p>선생님이 게임을 종료했습니다. 수고했어요!</p></div></div>`;
   }
   return '';
 }
 function topbar(){
   const code=S.code?`<span class="badge">방 <b>${S.code}</b></span>`:'';
-  const btns = S.role==='teacher' ? `<button class="sm btn-blue" data-a="view" data-v="teacher">교사</button><button class="sm btn-green" data-a="view" data-v="projector">관전자</button><button class="sm" data-a="leave">나가기</button>`
+  const btns = S.role==='teacher' ? `${S.view==='student'?`<span class="badge" style="background:#3A2A1E;color:#fff">교사가 팀 ${S.team} 화면 조작 중</span>${teamIdx().map(i=>`<button class="sm ${i===S.team?'btn-dark':''}" data-a="asTeam" data-i="${i}">팀 ${i}</button>`).join('')}`:''}<button class="sm btn-blue" data-a="view" data-v="teacher">교사</button><button class="sm btn-green" data-a="view" data-v="projector">관전자</button><button class="sm" data-a="leave">나가기</button>`
     : S.role ? `${S.role==='staff'?`<span class="badge">스태프 ${S.staff}</span>`:''}<button class="sm" data-a="leave">나가기</button>` : '';
-  return `<div class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true" style="fill:none;stroke:#FFE7B8;stroke-width:2;stroke-linecap:round"><circle cx="12" cy="14" r="5"></circle><path d="M12 3v3M4.2 6.2l2.1 2.1M19.8 6.2l-2.1 2.1M2 14h3M19 14h3M3 20h18"></path></svg></div><div><h1>클래스 배틀그라운드</h1><small>${S.meta&&S.meta.className?esc(S.meta.className)+' · ':''}${code} ${S.meta?`<span class="badge">${teamCount()}팀</span>`:''}</small></div></div><div class="row">${fsBtn()}${btns}</div></div>`;
+  return `<div class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true" style="fill:none;stroke:#FFE7B8;stroke-width:2;stroke-linecap:round"><circle cx="12" cy="14" r="5"></circle><path d="M12 3v3M4.2 6.2l2.1 2.1M19.8 6.2l-2.1 2.1M2 14h3M19 14h3M3 20h18"></path></svg></div><div><h1>클래스 배틀그라운드</h1><small>${S.meta&&S.meta.className?esc(S.meta.className)+' · ':''}${code} ${S.meta?`<span class="badge">${teamCount()}팀</span>`:''}</small></div></div>${S.view==='projector'&&S.meta?topMap():''}<div class="row">${fsBtn()}${btns}</div></div>`;
 }
 
 function renderHome(){
@@ -842,7 +850,7 @@ function renderStudent(){
     const st = evLive()?'이벤트 중': fz?'생산 정지 중': w?`쉬는 중 ${w}초`: done?`완료 · 또 하면 +${ex.value}`:'탭해서 기록';
     const ok = '<span class="ok"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
     return `<button class="ex2 ${cool?'cool':done?'done':''}" data-a="mine" data-k="${ex.key}" ${cool?'disabled':''} aria-label="${esc(ex.label)} 기록하기"><span class="pic">${PICTO[ex.key]||''}${w&&!fz?`<span class="cdn">${w}</span>`:''}${pair?'<span class="pair">2인</span>':''}${done&&!cool?ok:''}</span><span class="nm">${nm}</span><span class="rp">${reps} · 자원 +${ex.value}</span>${fitTags(ex.key)}<span class="st">${st}</span></button>`; };
-  const lockRow = (S.meta && S.meta.lock===false) ? `<div class="row" style="margin-bottom:10px"><span class="muted">팀 바꾸기:</span>${teamIdx().map(k=>`<button class="sm ${k===i?'btn-dark':''}" data-a="switchTeam" data-i="${k}">팀 ${k}</button>`).join('')}</div>` : '';
+  const lockRow = (S.role==='student' && S.meta && S.meta.lock===false) ? `<div class="row" style="margin-bottom:10px"><span class="muted">팀 바꾸기:</span>${teamIdx().map(k=>`<button class="sm ${k===i?'btn-dark':''}" data-a="switchTeam" data-i="${k}">팀 ${k}</button>`).join('')}</div>` : '';
   const games=Object.values(S.pending||{}).filter(p=>p&&p.type==='attack'&&(p.from===i||p.to===i)).sort((a,b)=>(a.ts||0)-(b.ts||0));
   let nowBox;
   if(evLive()){ nowBox=`<div class="s-now game" role="status"><span class="lbl"><i class="live"></i>이벤트 진행 중</span><b class="gname">${esc(S.event.title)}</b><span class="vs">모든 운동 기록이 잠시 멈춰요</span></div>`; }
@@ -895,7 +903,7 @@ function tvNow(){
 function renderProjector(){
   return `${evBanner()}${tvNow()}${rankRows()}
   <div class="cols"><div class="card"><h2>오늘의 전투 소식</h2>${newsBox(S.events,8)}</div>${requestPanel()}</div>
-  <div class="cols" style="margin-top:0"><div class="card"><h2>전체 로그</h2>${logBox(S.logs)}${boxLegend()}</div><div class="card center">${classroomMap()}</div></div>`;
+  <div class="card"><h2>전체 로그</h2>${logBox(S.logs)}${boxLegend()}</div>`;
 }
 
 function renderStaff(){
@@ -965,7 +973,7 @@ function renderTeacher(){
   };
   return `<div class="card"><div class="row" style="justify-content:space-between">
     <div><h2 style="margin:0">교사용 대시보드</h2><div class="muted">${m.status==='ended'?'<span class="badge b-red">종료됨</span>':'<span class="badge b-green">진행 중</span>'}</div></div>
-    <div class="row"><button class="btn-yellow sm" data-a="lock">${m.lock===false?'🔓 잠금 해제 (학생: 팀 선택 가능)':'🔒 잠금 (학생: 자기 팀만)'}</button><button class="sm btn-green" data-a="endSave" ${S.ui.saving?'disabled':''}>${S.ui.saving?'저장 중…':'🏁 게임 종료 & 결과 저장'}</button><button class="sm btn-dark" data-a="toggle" data-k="layoutOpen">${S.ui.layoutOpen?'화면 조정 닫기':'교사 화면 조정하기'}</button><button class="sm" data-a="dl">로그 저장</button><button class="sm" data-a="reset">초기화</button><button class="sm btn-red" data-a="delete">방 삭제</button></div></div></div>
+    <div class="row"><button class="btn-purple sm" data-a="toggle" data-k="asTeamOpen">학생 팀 들어가기</button><button class="btn-yellow sm" data-a="lock">${m.lock===false?'🔓 잠금 해제 (학생: 팀 선택 가능)':'🔒 잠금 (학생: 자기 팀만)'}</button><button class="sm btn-green" data-a="endSave" ${S.ui.saving?'disabled':''}>${S.ui.saving?'저장 중…':'🏁 게임 종료 & 결과 저장'}</button><button class="sm btn-dark" data-a="toggle" data-k="layoutOpen">${S.ui.layoutOpen?'화면 조정 닫기':'교사 화면 조정하기'}</button><button class="sm" data-a="dl">로그 저장</button><button class="sm" data-a="reset">초기화</button><button class="sm btn-red" data-a="delete">방 삭제</button></div>${S.ui.asTeamOpen?`<div class="asbar"><b>어느 팀 학생 화면으로 들어갈까요?</b>${teamIdx().map(i=>`<button class="sm" style="border-color:${TEAM_COLORS[i-1]};color:${TEAM_INK[i-1]}" data-a="asTeam" data-i="${i}">팀 ${i}</button>`).join('')}<span class="muted">학생 화면을 그대로 보고 대신 조작할 수 있어요. 조작한 기록에는 '(교사 조작)'이 붙어요.</span></div>`:''}</div></div>
   ${S.ui.layoutOpen?layoutPanel():''}
   ${teacherOrder().map(k=>SEC[k]?SEC[k]():'').join('\n')}`;
 }
@@ -996,6 +1004,7 @@ document.addEventListener('click', async e=>{
       case 'useLast': { const r=lastRoom(); if(r){ S.ui.reCode=r.code; S.ui.rePass=r.pass||''; S.ui.teacherOpen=true; render(); } break; }
       case 'fullscreen': toggleFullscreen(); break;
       case 'still': S.ui.still=!S.ui.still; try{ localStorage.setItem('cb_still', S.ui.still?'1':''); }catch(_){} render(); break;
+      case 'asTeam': S.team=parseInt(d.i); S.view='student'; S.teamLogs=[]; S.ui.asTeamOpen=false; S.ui.popupGame=null; S.ui.popupTarget=null; subscribe(); break;
       case 'leave': if(S.role!=='teacher' || confirm('교사 화면에서 나갈까요? (방은 유지되며, 방 코드와 비밀번호로 다시 들어올 수 있습니다)')) leave(); break;
       case 'view': if(d.v==='teacher' && S.role!=='teacher' && prompt('교사 비밀번호')!==CONFIG.teacherPassword){ alert('비밀번호가 올바르지 않습니다.'); break; } S.view=d.v; render(); break;
       case 'mine': await mine(d.k); break;
@@ -1052,8 +1061,8 @@ setInterval(()=>{
   if(!S.role) return;
   const ev=S.event;
   if(ev && ev.status==='scheduled'){ if(now()>=(ev.startAt||0) && S.role!=='student') goLive(); render(); return; }
-  const qz = S.role==='student' && S.team && T(S.team).quiz;
-  if(teamIdx().some(i=>frozen(i) || (S.role==='student' && i===S.team && anyCd(i))) || (qz && (qz.lockUntil||0)>now()-1000)) render();
+  const qz = S.view==='student' && S.team && T(S.team).quiz;
+  if(teamIdx().some(i=>frozen(i) || (S.view==='student' && i===S.team && anyCd(i))) || (qz && (qz.lockUntil||0)>now()-1000)) render();
 }, 1000);
 
 /* ---------- 시작: URL 파라미터 / 세션 복구 ---------- */
