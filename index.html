@@ -241,7 +241,7 @@
 <div id="app"></div>
 <div id="err"></div>
 <script>
-/* 수정본 v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
+/* 수정본 v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
 /* =====================================================================
    ① 설정 — 다른 선생님께 공유할 때는 이 블록만 바꾸면 됩니다.
    ===================================================================== */
@@ -921,20 +921,25 @@ function eventCard(){
     <div class="row" style="margin-top:10px"><button class="btn-green" data-a="evFinish" ${order.length<teamCount()?'disabled':''}>보상 지급하고 이벤트 끝내기</button><button class="sm" data-a="evUndo" ${order.length?'':'disabled'}>순위 하나 지우기</button><button class="sm btn-red" data-a="evCancel">이벤트 취소</button></div>
     <div class="muted" style="margin-top:6px">1위의 히든랜덤박스는 승인 패널로 들어가요 (스태프·교사가 승인하면 열려요).</div></div>`;
 }
+const TEACHER_SECTIONS = { requests:'승인 요청 패널', teams:'팀 현황 (팀 1~4)', control:'교사 전용 자원 / 능력 조정', event:'깜짝 이벤트', qr:'접속 코드 (QR·링크)', random:'랜덤 팀 편성', logs:'전체 로그 · 전투 소식' };
+const TEACHER_ORDER_DEFAULT = ['requests','teams','control','event','qr','random','logs'];
+function teacherOrder(){ let o=null; try{ o=JSON.parse(localStorage.getItem('cb_teacherOrder')||'null'); }catch(_){}
+  if(!Array.isArray(o)) o=TEACHER_ORDER_DEFAULT.slice();
+  o=o.filter(k=>TEACHER_SECTIONS[k]); TEACHER_ORDER_DEFAULT.forEach(k=>{ if(!o.includes(k)) o.push(k); }); return o; }
+function setTeacherOrder(o){ try{ localStorage.setItem('cb_teacherOrder', JSON.stringify(o)); }catch(_){} render(); }
+function moveSection(k,dir){ const o=teacherOrder(); const i=o.indexOf(k), j=i+dir; if(i<0||j<0||j>=o.length) return; [o[i],o[j]]=[o[j],o[i]]; setTeacherOrder(o); }
+function layoutPanel(){ const o=teacherOrder();
+  return `<div class="card" style="box-shadow:inset 0 0 0 3px #3A2A1E"><div class="row" style="justify-content:space-between"><h2 style="margin:0">교사 화면 조정하기</h2><span class="row"><button class="sm" data-a="layoutReset">기본 순서로</button><button class="sm btn-dark" data-a="toggle" data-k="layoutOpen">완료</button></span></div>
+  <div class="muted" style="margin:6px 0 10px">▲▼ 버튼으로 칸의 위치를 바꿔요. 이 컴퓨터(브라우저)에 저장돼서 다음에도 그대로 보여요.</div>
+  ${o.map((k,i)=>`<div class="pend"><span><b class="jua" style="font-size:18px">${i+1}.</b> ${TEACHER_SECTIONS[k]}</span><span class="row"><button class="sm" data-a="secUp" data-k="${k}" ${i===0?'disabled':''} aria-label="${TEACHER_SECTIONS[k]} 위로">▲ 위로</button><button class="sm" data-a="secDown" data-k="${k}" ${i===o.length-1?'disabled':''} aria-label="${TEACHER_SECTIONS[k]} 아래로">▼ 아래로</button></span></div>`).join('')}</div>`; }
 function renderTeacher(){
   const m=S.meta||{}; const ct=S.ui.controlTeam; const t=T(ct); const fz=frozen(ct);
   const sel=(name,val,skipA)=>`<select data-in="${name}">${teamIdx().map(i=>`<option value="${i}" ${val==i?'selected':''}>팀 ${i}</option>`).join('')}</select>`;
   const tb=(f,d)=>`<button data-a="adjust" data-f="${f}" data-d="${d}">${d>0?'+':'−'}${Math.abs(d)===1?'':Math.abs(d)}</button>`;
-  return `<div class="card"><div class="row" style="justify-content:space-between">
-    <div><h2 style="margin:0">교사용 대시보드</h2><div class="muted">${m.status==='ended'?'<span class="badge b-red">종료됨</span>':'<span class="badge b-green">진행 중</span>'}</div></div>
-    <div class="row"><button class="btn-yellow sm" data-a="lock">${m.lock===false?'🔓 잠금 해제 (학생: 팀 선택 가능)':'🔒 잠금 (학생: 자기 팀만)'}</button><button class="sm btn-green" data-a="endSave" ${S.ui.saving?'disabled':''}>${S.ui.saving?'저장 중…':'🏁 게임 종료 & 결과 저장'}</button><button class="sm" data-a="dl">로그 저장</button><button class="sm" data-a="reset">초기화</button><button class="sm btn-red" data-a="delete">방 삭제</button></div></div></div>
-  ${eventCard()}
-  <div class="card"><details ${S.ui.qrOpen?'open':''}><summary>📱 접속 QR코드 / 링크 <span class="muted">(학생 태블릿 카메라로 찍으면 바로 자기 팀으로 들어옵니다)</span> <span class="roomkey">방 코드 <b>${S.code}</b> · 비밀번호 <b>${esc(S.pass)}</b></span></summary>
-    <div class="qrwrap">${teamIdx().map(i=>`<div class="qrbox"><b style="color:${TEAM_COLORS[i-1]}">팀 ${i}</b><div class="qr" data-url="${esc(teamUrl(i))}"></div><button class="sm" data-a="copy" data-url="${esc(teamUrl(i))}">링크 복사</button></div>`).join('')}<div class="qrbox"><b>관전자(프로젝터)</b><div class="qr" data-url="${esc(projUrl())}"></div><button class="sm" data-a="copy" data-url="${esc(projUrl())}">링크 복사</button></div>${m.staffPin?['A','B'].map(l=>`<div class="qrbox" style="background:#E3F1E4"><b style="color:#2F6B3A">스태프 ${l} (${staffTeams(l).map(i=>'팀 '+i).join(', ')})</b><div class="qr" data-url="${esc(staffUrl(l))}"></div><button class="sm" data-a="copy" data-url="${esc(staffUrl(l))}">링크 복사</button></div>`).join(''):`<div class="qrbox"><b>스태프</b><button class="sm btn-green" data-a="makePin">스태프 QR 만들기</button></div>`}</div>
-    ${location.protocol==='file:'?'<div class="warn" style="margin-top:8px">지금은 파일을 직접 연 상태라 QR이 다른 기기에서 열리지 않습니다. 인터넷에 올린 주소로 열어야 QR이 작동합니다.</div>':''}</details></div>
-  ${requestPanel()}
-  <div class="grid" style="grid-template-columns:repeat(${Math.min(teamCount(),3)},1fr)">${teamIdx().map(i=>teamCard(i)).join('')}</div>
-  <div class="card" style="margin-top:12px"><h2>교사 전용 자원 / 능력 조정</h2>
+  const SEC={
+    requests:()=>`  ${requestPanel()}`,
+    teams:()=>`  <div class="grid" style="margin-bottom:14px;grid-template-columns:repeat(${Math.min(teamCount(),3)},1fr)">${teamIdx().map(i=>teamCard(i)).join('')}</div>`,
+    control:()=>`  <div class="card"><h2>교사 전용 자원 / 능력 조정</h2>
     <div class="row" style="margin-bottom:8px"><span class="muted">대상 팀:</span>${teamIdx().map(i=>`<button class="sm ${ct===i?'btn-blue':''}" data-a="ctrl" data-i="${i}">팀 ${i}</button>`).join('')}</div>
     <div class="tiles">
       <div class="tile t-res"><div class="nm">${ic('mineral',26)} 자원</div><div class="n">${t.resource||0}</div><div class="bt">${tb('resource',-5)}${tb('resource',-1)}${tb('resource',1)}${tb('resource',5)}</div></div>
@@ -948,11 +953,21 @@ function renderTeacher(){
     <div class="cols" style="margin-top:10px">
       <div class="info"><b>✨ AMAZING: 자원 바꾸기</b><div class="row" style="margin-top:4px">${sel('swapA',S.ui.swapA)} ↔ ${sel('swapB',S.ui.swapB)} <button class="sm btn-purple" data-a="swap">자원 바꾸기</button></div></div>
       <div class="info"><b>⏱️ UNBELIEVABLE: 자원생산 3분 정지</b><div class="row" style="margin-top:4px">${sel('freezeT',S.ui.freezeT)} <button class="sm btn-red" data-a="freeze">정지(3분)</button> <button class="sm" data-a="unfreeze" ${frozen(parseInt(S.ui.freezeT))?'':'disabled'}>정지 해제</button></div></div>
-    </div></div>
-  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🔀 랜덤 팀 편성</h2><span class="row"><input type="number" min="1" max="60" style="width:80px" data-in="students" value="${S.ui.students}" title="학생 수"> 명 중 NPC <input type="number" min="0" max="30" style="width:70px" data-in="npc" value="${S.ui.npc}"> 명 <button class="btn-dark sm" data-a="shuffle">섞기</button></span></div>
+    </div></div>`,
+    event:()=>`  ${eventCard()}`,
+    qr:()=>`  <div class="card"><details ${S.ui.qrOpen?'open':''}><summary>📱 접속 QR코드 / 링크 <span class="muted">(학생 태블릿 카메라로 찍으면 바로 자기 팀으로 들어옵니다)</span> <span class="roomkey">방 코드 <b>${S.code}</b> · 비밀번호 <b>${esc(S.pass)}</b></span></summary>
+    <div class="qrwrap">${teamIdx().map(i=>`<div class="qrbox"><b style="color:${TEAM_COLORS[i-1]}">팀 ${i}</b><div class="qr" data-url="${esc(teamUrl(i))}"></div><button class="sm" data-a="copy" data-url="${esc(teamUrl(i))}">링크 복사</button></div>`).join('')}<div class="qrbox"><b>관전자(프로젝터)</b><div class="qr" data-url="${esc(projUrl())}"></div><button class="sm" data-a="copy" data-url="${esc(projUrl())}">링크 복사</button></div>${m.staffPin?['A','B'].map(l=>`<div class="qrbox" style="background:#E3F1E4"><b style="color:#2F6B3A">스태프 ${l} (${staffTeams(l).map(i=>'팀 '+i).join(', ')})</b><div class="qr" data-url="${esc(staffUrl(l))}"></div><button class="sm" data-a="copy" data-url="${esc(staffUrl(l))}">링크 복사</button></div>`).join(''):`<div class="qrbox"><b>스태프</b><button class="sm btn-green" data-a="makePin">스태프 QR 만들기</button></div>`}</div>
+    ${location.protocol==='file:'?'<div class="warn" style="margin-top:8px">지금은 파일을 직접 연 상태라 QR이 다른 기기에서 열리지 않습니다. 인터넷에 올린 주소로 열어야 QR이 작동합니다.</div>':''}</details></div>`,
+    random:()=>`  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🔀 랜덤 팀 편성</h2><span class="row"><input type="number" min="1" max="60" style="width:80px" data-in="students" value="${S.ui.students}" title="학생 수"> 명 중 NPC <input type="number" min="0" max="30" style="width:70px" data-in="npc" value="${S.ui.npc}"> 명 <button class="btn-dark sm" data-a="shuffle">섞기</button></span></div>
     <div class="muted">학생 번호를 무작위로 섞어 NPC를 먼저 뽑고, 나머지를 ${teamCount()}개 팀에 고르게 나눕니다.</div>
-    ${S.ui.randomTeams?`<div class="grid gauto" style="margin-top:8px">${S.ui.randomTeams.teams.map((arr,k)=>`<div class="info" style="border-color:${TEAM_COLORS[k]}"><b style="color:${TEAM_COLORS[k]}">팀 ${k+1}</b> (${arr.length}명)<br>${arr.join(', ')||'—'}</div>`).join('')}<div class="info"><b>NPC</b> (${S.ui.randomTeams.npc.length}명)<br>${S.ui.randomTeams.npc.join(', ')||'—'}</div></div>`:''}</div>
-  <div class="cols"><div class="card"><h2>전체 로그</h2>${logBox(S.logs)}${boxLegend()}</div><div class="card"><h2>전투 소식</h2>${newsBox(S.events,10)}</div></div>`;
+    ${S.ui.randomTeams?`<div class="grid gauto" style="margin-top:8px">${S.ui.randomTeams.teams.map((arr,k)=>`<div class="info" style="border-color:${TEAM_COLORS[k]}"><b style="color:${TEAM_COLORS[k]}">팀 ${k+1}</b> (${arr.length}명)<br>${arr.join(', ')||'—'}</div>`).join('')}<div class="info"><b>NPC</b> (${S.ui.randomTeams.npc.length}명)<br>${S.ui.randomTeams.npc.join(', ')||'—'}</div></div>`:''}</div>`,
+    logs:()=>`  <div class="cols"><div class="card"><h2>전체 로그</h2>${logBox(S.logs)}${boxLegend()}</div><div class="card"><h2>전투 소식</h2>${newsBox(S.events,10)}</div></div>`
+  };
+  return `<div class="card"><div class="row" style="justify-content:space-between">
+    <div><h2 style="margin:0">교사용 대시보드</h2><div class="muted">${m.status==='ended'?'<span class="badge b-red">종료됨</span>':'<span class="badge b-green">진행 중</span>'}</div></div>
+    <div class="row"><button class="btn-yellow sm" data-a="lock">${m.lock===false?'🔓 잠금 해제 (학생: 팀 선택 가능)':'🔒 잠금 (학생: 자기 팀만)'}</button><button class="sm btn-green" data-a="endSave" ${S.ui.saving?'disabled':''}>${S.ui.saving?'저장 중…':'🏁 게임 종료 & 결과 저장'}</button><button class="sm btn-dark" data-a="toggle" data-k="layoutOpen">${S.ui.layoutOpen?'화면 조정 닫기':'교사 화면 조정하기'}</button><button class="sm" data-a="dl">로그 저장</button><button class="sm" data-a="reset">초기화</button><button class="sm btn-red" data-a="delete">방 삭제</button></div></div></div>
+  ${S.ui.layoutOpen?layoutPanel():''}
+  ${teacherOrder().map(k=>SEC[k]?SEC[k]():'').join('\n')}`;
 }
 
 function render(){
@@ -1010,6 +1025,9 @@ document.addEventListener('click', async e=>{
       case 'evRank': { const i=parseInt(d.i); S.ui.evOrder=(S.ui.evOrder||[]).filter(x=>x!==i).concat([i]); render(); break; }
       case 'evUndo': S.ui.evOrder=(S.ui.evOrder||[]).slice(0,-1); render(); break;
       case 'evFinish': await finishEvent(); break;
+      case 'secUp': moveSection(d.k,-1); break;
+      case 'secDown': moveSection(d.k,1); break;
+      case 'layoutReset': setTeacherOrder(TEACHER_ORDER_DEFAULT.slice()); break;
       case 'ctrl': S.ui.controlTeam=parseInt(d.i); render(); break;
       case 'adjust': await adjust(S.ui.controlTeam,d.f,parseInt(d.d)); break;
       case 'swap': await swapResources(parseInt(S.ui.swapA),parseInt(S.ui.swapB)); break;
