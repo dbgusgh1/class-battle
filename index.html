@@ -242,13 +242,23 @@
   @keyframes bp_down{0.00%,14.19%{opacity:0}14.29%,28.47%{opacity:0}28.57%,42.76%{opacity:0}42.86%,57.04%{opacity:1}57.14%,71.33%{opacity:0}71.43%,85.61%{opacity:0}85.71%,99.90%{opacity:0}}
   @keyframes bp_jump{0.00%,14.19%{opacity:0}14.29%,28.47%{opacity:0}28.57%,42.76%{opacity:0}42.86%,57.04%{opacity:0}57.14%,71.33%{opacity:0}71.43%,85.61%{opacity:0}85.71%,99.90%{opacity:1}}
   #err{position:fixed;left:10px;bottom:10px;background:#fee;color:#b00;border:1px solid #faa;border-radius:10px;padding:6px 10px;font:12px/1.4 monospace;display:none;z-index:99;max-width:90vw}
+  /* v9.0 대결 모드 */
+  .lg-title{display:flex;align-items:center;gap:10px;font-family:'Jua',sans-serif;font-size:28px;margin:14px 4px 8px;color:#fff;padding:6px 18px;border-radius:999px;width:max-content}
+  .lg-title.m{background:#2F6DB5}.lg-title.f{background:#D9443A}
+  .gtag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;color:#fff;vertical-align:middle;margin-left:6px}
+  .gtag.m{background:#2F6DB5}.gtag.f{background:#D9443A}
+  .vsbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;background:#fff;border-radius:22px;padding:14px 22px;margin-bottom:14px;box-shadow:0 2px 0 var(--line)}
+  .vsbar .side{display:flex;align-items:center;gap:10px;font-family:'Jua',sans-serif;font-size:26px}
+  .vsbar .side b{font-size:48px}.vsbar .side.m{color:#2F6DB5}.vsbar .side.f{color:#D9443A}
+  .vsbar .bar{height:26px;border-radius:999px;background:#D9443A;overflow:hidden}.vsbar .bar i{display:block;height:100%;background:#2F6DB5;transition:width .4s}
+  .modebox .row button{font-weight:800}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="err"></div>
 <script>
-/* 수정본 v8.8 (2026-12-02): 교사 화면 건강 퀴즈 관문 안내 강화 / v8.7 (2026-12-02): 건강 퀴즈 정답 시 자원 +1 / v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
+/* 수정본 v9.0 (2026-12-08): 대결 모드 3종(자유 / 남녀 리그 / 남녀 대결 연합) · 남녀 색 구분 · 남녀 대결 시 팔씨름·발씨름 제외 · 한발 균형 이벤트 / v8.8 (2026-12-02): 교사 화면 건강 퀴즈 관문 안내 강화 / v8.7 (2026-12-02): 건강 퀴즈 정답 시 자원 +1 / v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
 /* =====================================================================
    ① 설정 — 다른 선생님께 공유할 때는 이 블록만 바꾸면 됩니다.
    ===================================================================== */
@@ -312,9 +322,23 @@ const FAIRPLAY_REASONS = ['정직한 기록','친구 격려','깨끗한 승복',
 const EVENT_PRESETS = [
   {title:'버피 챌린지', desc:'1분 동안 팀 전원이 돌아가면서 버피테스트! 합계가 가장 많은 팀이 1위'},
   {title:'플랭크 서바이벌', desc:'팀 대표 2명이 매트에 같이 올라가서 플랭크로 버티기! 마지막까지 남은 팀이 1위'},
-  {title:'싱크로 스쿼트', desc:'팀 전원이 동시에 숫자를 외쳐 가며 스쿼트 15개! 박자와 높낮이를 가장 정확하게 맞춘 팀이 승리'}
+  {title:'싱크로 스쿼트', desc:'팀 전원이 동시에 숫자를 외쳐 가며 스쿼트 15개! 박자와 높낮이를 가장 정확하게 맞춘 팀이 승리'},
+  {title:'한발 균형 서기 (눈 감고)', desc:'팀 대표가 눈을 감고 한 발로 서서 버티기! 발이 땅에 닿거나 눈을 뜨면 탈락, 마지막까지 남은 팀이 1위'}
 ];
 const EVENT_REWARDS = ['히든랜덤박스','공격권 +2','공격권 +1','자원 +5'];
+/* 대결 모드 (v9.0) — 교사 화면 '교사 전용 자원 / 능력 조정'에서 바꿈. 4팀일 때만 리그·남녀 대결 가능 */
+const MODES = { free:'자유 대결', league:'남녀 리그', versus:'남녀 대결 (연합)' };
+const MODE_DESC = {
+  free:'4팀이 자유롭게 서로 공격해요.',
+  league:'남자는 남자끼리(팀 1 ↔ 팀 2), 여자는 여자끼리(팀 3 ↔ 팀 4) 대결해요. 순위와 이벤트 보상도 리그별로 따로예요.',
+  versus:'남자 연합(팀 1·2) vs 여자 연합(팀 3·4)! 상대 연합 팀만 공격할 수 있고, 힘 대결 미니게임(팔씨름·발씨름)과 근력 이벤트는 빠져요. 두 연합의 HP 합계로 승부해요.'
+};
+const MALE_TEAMS = [1,2], FEMALE_TEAMS = [3,4];
+const VERSUS_BAN = ['지목 팔씨름','지목 발씨름'];       // 남녀 대결 모드에서 빼는 미니게임 (힘 대결·신체 접촉)
+const VERSUS_PRESETS = [
+  {title:'한발 균형 서기 (눈 감고)', desc:'팀 대표가 눈을 감고 한 발로 서서 버티기! 발이 땅에 닿거나 눈을 뜨면 탈락, 마지막까지 남은 팀이 1위'}
+];
+const LEAGUE_REWARDS = ['히든랜덤박스','공격권 +1'];  // 남녀 리그 모드: 리그별 1위·2위
 /* 체력 요소 (운동 카드에 표시) */
 const FIT = {
   pushups:['근지구력'], jacks:['심폐지구력'], plank:['근지구력'], leg:['근지구력'], squat:['근력','근지구력'],
@@ -360,6 +384,11 @@ const QUIZ = [
 const TEAM_COLORS = ['#3F7FC4','#E0563E','#4E9F5B','#D9982B','#8A63C9','#E07B2E'];
 const TEAM_BG = ['#E2EDF8','#FBE0D9','#DDEFDF','#FAEBCB','#EDE3F8','#FCE4D2'];
 const TEAM_INK = ['#2B5E96','#A63A22','#2F6B3A','#8A5A00','#5E3E99','#9A4A12'];
+const BASE_COLORS = TEAM_COLORS.slice(), BASE_BG = TEAM_BG.slice(), BASE_INK = TEAM_INK.slice();
+/* 리그·남녀 대결 모드 색: 남자 팀 1·2 = 파랑 계열, 여자 팀 3·4 = 빨강 계열 */
+const GENDER_COLORS = ['#2F6DB5','#4FA0DE','#D9443A','#E8718F'];
+const GENDER_BG = ['#DCE8F7','#E1F0FB','#FADBD7','#FCE1E9'];
+const GENDER_INK = ['#24548C','#22699C','#9E2E25','#A8395B'];
 const HELP_SOLO = ['푸쉬업 — (남) 무릎 X, 팔 90° / (여) 무릎 O, 팔 90°','점핑잭 — 다리 벌렸다 모으기, 팔 펴기','플랭크 — 목·등·허리·엉덩이 일자, 두 발 붙임 (사이드/리버스 가능)','레그레이즈 — 누워서 손을 엉덩이 뒤, 다리 올리기(굽혀도 가능)','스쿼트 — 팔 앞으로, 하체 90° 이상','마운틴클라이머 — 엎드려 무릎을 가슴까지(양발 번갈아 1회)','버피테스트 — 앉기 → 다리 뒤로 → 다시 모아 일어서기'];
 const HELP_PAIR = ['플랭크 하이파이브 — 플랭크하며 하이파이브','파트너 스쿼트 — 등 대고 동시에 앉고 일어나기','파트너 싯업 — 발 붙이고 일어나 손바닥 치기'];
 
@@ -434,6 +463,24 @@ function myScope(p){ return S.role!=='staff' || staffTeams(S.staff).includes(req
 function staffUrl(l){ return `${baseUrl()}?room=${S.code}&pass=${encodeURIComponent(S.pass)}&staff=${l}&pin=${(S.meta&&S.meta.staffPin)||''}`; }
 function evLive(){ return !!(S.event && S.event.status==='live'); }
 function evSoon(){ return S.event && S.event.status==='scheduled' ? Math.max(0,Math.ceil(((S.event.startAt||0)-now())/1000)) : 0; }
+function mode(){ const m=S.meta&&S.meta.mode; return (m==='league'||m==='versus') && teamCount()===4 ? m : 'free'; }
+function gOf(i){ return MALE_TEAMS.includes(i)?'m':FEMALE_TEAMS.includes(i)?'f':null; }
+function groupName(i){ const g=gOf(i), m=mode(); if(m==='free'||!g) return ''; return (g==='m'?'남자':'여자')+(m==='league'?' 리그':' 연합'); }
+function gtag(i){ const n=groupName(i); return n?`<span class="gtag ${gOf(i)}">${n}</span>`:''; }
+function canTarget(from,to){ if(from===to) return false; const m=mode(); if(m==='league') return gOf(from)===gOf(to); if(m==='versus') return gOf(from)!==gOf(to); return true; }
+function gamePool(){ return mode()==='versus' ? MINIGAMES.filter(g=>!VERSUS_BAN.includes(g)) : MINIGAMES; }
+function presetList(){ return mode()==='versus' ? VERSUS_PRESETS : EVENT_PRESETS; }
+function applyModeColors(){ const g=mode()!=='free';
+  for(let k=0;k<4;k++){ TEAM_COLORS[k]=g?GENDER_COLORS[k]:BASE_COLORS[k]; TEAM_BG[k]=g?GENDER_BG[k]:BASE_BG[k]; TEAM_INK[k]=g?GENDER_INK[k]:BASE_INK[k]; } }
+function sumHp(ids){ return ids.reduce((a,i)=>a+hpOf(T(i)),0); }
+/* 이벤트 순위 → 보상 (리그 모드는 같은 리그 안에서의 순서로 계산) */
+function evReward(order,k){ const i=order[k];
+  if(mode()==='league'){ const lr=order.filter(x=>gOf(x)===gOf(i)).indexOf(i); return {label:`${groupName(i)} ${lr+1}위`, rw:LEAGUE_REWARDS[Math.min(lr,1)]}; }
+  return {label:`${k+1}위`, rw:EVENT_REWARDS[Math.min(k,3)]}; }
+async function setMode(k){
+  if(!MODES[k]) return; if(k!=='free' && teamCount()!==4){ alert('리그·남녀 대결 모드는 4팀일 때만 쓸 수 있어요.'); return; }
+  await roomRef('meta/mode').set(k); log(`교사: 대결 모드 → ${MODES[k]}`); addEvent(`대결 모드 변경: ${MODES[k]}`); flash(`대결 모드: ${MODES[k]}`);
+}
 function quizEvery(){ const v=S.meta&&S.meta.quizEvery; return v==null?QUIZ_EVERY_DEFAULT:v; }
 function pickQuiz(t){ const seen=t.quizSeen||{}; let pool=QUIZ.map((_,k)=>k).filter(k=>!seen[k]); if(!pool.length){ t.quizSeen={}; pool=QUIZ.map((_,k)=>k); } return pool[Math.floor(Math.random()*pool.length)]; }
 function frozen(i){ const u=T(i).freezeUntil||0; return u>now() ? Math.ceil((u-now())/1000) : 0; }
@@ -537,11 +584,13 @@ async function buy(kind){
 }
 function myPendingAttacks(){ return Object.values(S.pending).filter(p=>p.type==='attack'&&p.from===S.team).length; }
 function canAttack(){ return (T(S.team).attack||0) - myPendingAttacks() > 0; }
-function pickGame(except){ const pool=MINIGAMES.filter(g=>g!==except); return pool[Math.floor(Math.random()*pool.length)]; }
+function pickGame(except){ const pool=gamePool().filter(g=>g!==except); return pool[Math.floor(Math.random()*pool.length)]; }
 async function rollGame(to, reroll){
   if(evLive()){ flash('이벤트 중에는 잠시 멈춰요!'); return; }
   if(!canAttack()) return;
-  const cur=T(S.team).draw;
+  if(!canTarget(S.team,to)){ flash(mode()==='league'?'같은 리그 팀만 공격할 수 있어요!':'상대 연합 팀만 공격할 수 있어요!'); return; }
+  let cur=T(S.team).draw;
+  if(cur && !gamePool().includes(cur.game)){ await txTeam(S.team,t=>{ if(t.draw) t.draw={game:pickGame(), used:t.draw.used||0}; }); cur=T(S.team).draw; }
   if(reroll){
     if(!cur){ return; }
     if((cur.used||0)>=MAX_REROLL){ flash(`다시 뽑기는 ${MAX_REROLL}번까지예요!`); return; }
@@ -553,6 +602,7 @@ async function rollGame(to, reroll){
 }
 async function confirmAttack(){
   const to=S.ui.popupTarget, game=(T(S.team).draw||{}).game||S.ui.popupGame; if(to==null||!game) return;
+  if(!canTarget(S.team,to)){ flash('지금 모드에서는 이 팀을 공격할 수 없어요!'); S.ui.popupGame=null; S.ui.popupTarget=null; render(); return; }
   const cd=S.ui.cooldown[to]||0; if(cd>now()){ flash('잠시 후 다시 공격할 수 있어요!'); return; }
   if(!canAttack()) return;
   roomRef('pending').push({type:'attack',from:S.team,to,game,ts:firebase.database.ServerValue.TIMESTAMP});
@@ -687,16 +737,15 @@ async function finishEvent(){
   if(order.length<n){ alert(`1위부터 ${n}위까지 모든 팀의 순위를 눌러 주세요.`); return; }
   const ev=S.event||{};
   for(let k=0;k<order.length;k++){
-    const i=order[k], rank=k+1;
-    if(rank===1){ await roomRef('pending').push({type:'randombox',team:i,free:true,ts:firebase.database.ServerValue.TIMESTAMP}); }
-    else if(rank===2){ await txTeam(i,t=>{ t.attack=(t.attack||0)+2; }); }
-    else if(rank===3){ await txTeam(i,t=>{ t.attack=(t.attack||0)+1; }); }
+    const i=order[k]; const {label,rw}=evReward(order,k);
+    if(rw==='히든랜덤박스'){ await roomRef('pending').push({type:'randombox',team:i,free:true,ts:firebase.database.ServerValue.TIMESTAMP}); }
+    else if(rw==='공격권 +2'){ await txTeam(i,t=>{ t.attack=(t.attack||0)+2; }); }
+    else if(rw==='공격권 +1'){ await txTeam(i,t=>{ t.attack=(t.attack||0)+1; }); }
     else { await txTeam(i,t=>{ t.resource=(t.resource||0)+5; }); }
-    const rw = EVENT_REWARDS[Math.min(rank,4)-1];
-    tlog(i,`이벤트 '${ev.title}' ${rank}위 → ${rw}`);
+    tlog(i,`이벤트 '${ev.title}' ${label} → ${rw}`);
   }
-  const summary=order.map((i,k)=>`${k+1}위 팀 ${i}`).join(', ');
-  log(`이벤트 결과 '${ev.title}': ${summary} (1위 히든랜덤박스는 승인 대기)`);
+  const summary=order.map((i,k)=>`${evReward(order,k).label} 팀 ${i}`).join(', ');
+  log(`이벤트 결과 '${ev.title}': ${summary} (히든랜덤박스는 승인 대기)`);
   addEvent(`이벤트 '${ev.title}' 결과: ${summary}`);
   await roomRef('event').remove(); S.ui.evOrder=[]; flash('이벤트 보상 지급!');
 }
@@ -772,7 +821,7 @@ function hpBar(i,big){ const t=T(i), hp=hpOf(t), pct=Math.max(0,Math.min(100,hp/
 function chips(t){ return `<div class="chips"><span class="chip c-atk" title="공격권">${ic('sword',28)}${t.attack||0}</span><span class="chip c-shd" title="방어권">${ic('shield',28)}${t.shield||0}</span><span class="chip c-res" title="자원">${ic('mineral',28)}${t.resource||0}</span></div>`; }
 function mmss(sec){ return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; }
 function teamCard(i,size){ const t=T(i); const fz=frozen(i); const hp=hpOf(t); const dead=(t.hp!=null&&t.hp<=0);
-  return `<div class="team-card ${dead?'hp0':''}"><div class="tc-head"><div class="tbadge s" style="background:${TEAM_COLORS[i-1]}">${i}</div><span class="jua">팀 ${i}</span><span class="dot ${t.connected?'on':''}" title="${t.connected?'접속 중':'미접속'}"></span></div><div class="tc-hp jua" style="color:${hp<=3?'#C2410C':'inherit'}">${ic('heart',32)}${hp}<small>HP</small></div>${hpBar(i)}${chips(t)}${fz?`<span class="badge b-red">생산 정지 ${mmss(fz)}</span>`:''}${t.quiz?'<span class="badge b-pur">건강 퀴즈 푸는 중</span>':''}${t.fairplay?`<span class="badge b-green">페어플레이 ${t.fairplay}</span>`:''}</div>`; }
+  return `<div class="team-card ${dead?'hp0':''}"><div class="tc-head"><div class="tbadge s" style="background:${TEAM_COLORS[i-1]}">${i}</div><span class="jua">팀 ${i}</span>${gtag(i)}<span class="dot ${t.connected?'on':''}" title="${t.connected?'접속 중':'미접속'}"></span></div><div class="tc-hp jua" style="color:${hp<=3?'#C2410C':'inherit'}">${ic('heart',32)}${hp}<small>HP</small></div>${hpBar(i)}${chips(t)}${fz?`<span class="badge b-red">생산 정지 ${mmss(fz)}</span>`:''}${t.quiz?'<span class="badge b-pur">건강 퀴즈 푸는 중</span>':''}${t.fairplay?`<span class="badge b-green">페어플레이 ${t.fairplay}</span>`:''}</div>`; }
 function fitTags(key){ return `<span class="fit">${(FIT[key]||[]).map(f=>`<i style="background:${FIT_COLOR[f]||'#7A5A44'}">${f}</i>`).join('')}</span>`; }
 function fitBars(t){ const fit=t.fit||{}; const keys=Object.keys(FIT_COLOR); const mx=Math.max(1,...keys.map(k=>fit[k]||0));
   return keys.map(k=>`<div class="fitbar"><span style="color:${FIT_COLOR[k]}">${k}</span><span class="tr"><i style="width:${Math.round((fit[k]||0)/mx*100)}%;background:${FIT_COLOR[k]}"></i></span><span>${fit[k]||0}</span></div>`).join(''); }
@@ -784,16 +833,22 @@ function evBanner(){
 function fairplayBox(teams){
   return `<div class="info"><b>페어플레이 카드</b> <span class="muted">(자원 +${FAIRPLAY_RES})</span><div class="row" style="margin:6px 0">${FAIRPLAY_REASONS.map(r=>`<button class="sm ${S.ui.fpReason===r?'btn-dark':''}" data-a="fpReason" data-k="${r}">${r}</button>`).join('')}</div><div class="row">${teams.map(i=>`<button class="sm" style="border-color:${TEAM_COLORS[i-1]};color:${TEAM_INK[i-1]}" data-a="fairplay" data-i="${i}">팀 ${i}에게 주기</button>`).join('')}</div></div>`;
 }
-function rankRows(){ const medals=['#F2B33D','#D9D2C8','#E3A77A'];
-  return `<div class="rk">${ranked().map((r,k)=>{ const i=r.i,t=r.t,hp=hpOf(t),fz=frozen(i);
+function rankArea(){ const m=mode();
+  if(m==='league') return `<div class="lg-title m">남자 리그 · 팀 1 vs 팀 2</div>${rankRows(MALE_TEAMS)}<div class="lg-title f">여자 리그 · 팀 3 vs 팀 4</div>${rankRows(FEMALE_TEAMS)}`;
+  if(m==='versus') return versusBar()+rankRows();
+  return rankRows(); }
+function versusBar(){ const a=sumHp(MALE_TEAMS), b=sumHp(FEMALE_TEAMS), tot=Math.max(1,a+b);
+  return `<div class="vsbar" aria-label="남녀 연합 HP 합계"><div class="side m"><span>남자 연합</span><b>${a}</b></div><div class="bar"><i style="width:${(a/tot*100).toFixed(1)}%"></i></div><div class="side f"><b>${b}</b><span>여자 연합</span></div></div>`; }
+function rankRows(only){ const medals=['#F2B33D','#D9D2C8','#E3A77A'];
+  return `<div class="rk">${ranked().filter(r=>!only||only.includes(r.i)).map((r,k)=>{ const i=r.i,t=r.t,hp=hpOf(t),fz=frozen(i);
     const st = fz?`생산 정지 ${mmss(fz)}`: hp<=0?'HP 0 · 회복이 필요해요':(t.connected?'접속 중':'미접속');
     const stc = (fz||hp<=0)?'#C2410C':(t.connected?'#4E9F5B':'#7A5A44');
-    return `<div class="rk-row ${hp<=0?'hp0':''}"><div class="medal" style="background:${k<3?medals[k]:'#F5E3CF'}">${k+1}</div><div class="rk-team"><div class="tbadge" style="background:${TEAM_COLORS[i-1]}">${i}</div><div><div class="jua rk-name">팀 ${i}</div><div class="rk-st" style="color:${stc}">${st}</div></div></div>${hpBar(i,true)}<div class="rk-hp jua" style="color:${hp<=3?'#C2410C':'inherit'}">${ic('heart',38)}${hp}<small>HP</small></div>${chips(t)}</div>`; }).join('')}</div>`; }
+    return `<div class="rk-row ${hp<=0?'hp0':''}"><div class="medal" style="background:${k<3?medals[k]:'#F5E3CF'}">${k+1}</div><div class="rk-team"><div class="tbadge" style="background:${TEAM_COLORS[i-1]}">${i}</div><div><div class="jua rk-name">팀 ${i}${gtag(i)}</div><div class="rk-st" style="color:${stc}">${st}</div></div></div>${hpBar(i,true)}<div class="rk-hp jua" style="color:${hp<=3?'#C2410C':'inherit'}">${ic('heart',38)}${hp}<small>HP</small></div>${chips(t)}</div>`; }).join('')}</div>`; }
 function newsBox(list,n){ const arr=list.slice(0,n||8); if(!arr.length) return '<div class="muted">아직 소식이 없어요</div>';
   const col=x=>/공격|⚔/.test(x)?'#E0563E':/방어|🛡/.test(x)?'#3F7FC4':/박스|🎁|AMAZING|✨/.test(x)?'#D9982B':/정지|⏱/.test(x)?'#8A63C9':'#4E9F5B';
   return `<div class="news">${arr.map(l=>`<div><i style="background:${col(l.text)}"></i><span><span class="muted">${fmt(l.ts)}</span> ${esc(String(l.text).replace(/^[^\p{L}\p{N}]+/u,''))}</span></div>`).join('')}</div>`; }
 function topMap(){ const n=teamCount();
-  return `<div class="topmap" aria-label="교실 팀 배치도"><div class="desk">교탁</div><div class="seats" style="grid-template-columns:repeat(${n<=4?2:3},1fr)">${teamIdx().map(i=>`<div class="seat" style="background:${TEAM_COLORS[i-1]};color:${i===4?'#3A2A1E':'#fff'}">팀 ${i}</div>`).join('')}</div></div>`; }
+  return `<div class="topmap" aria-label="교실 팀 배치도"><div class="desk">교탁</div><div class="seats" style="grid-template-columns:repeat(${n<=4?2:3},1fr)">${teamIdx().map(i=>`<div class="seat" style="background:${TEAM_COLORS[i-1]};color:${(mode()==='free'&&i===4)?'#3A2A1E':'#fff'}">팀 ${i}${groupName(i)?`<small style="display:block;font-size:.55em;opacity:.9">${groupName(i)}</small>`:''}</div>`).join('')}</div></div>`; }
 function classroomMap(){ const n=teamCount(); return `<div class="map"><div class="desk">[교탁]</div><div class="seats" style="grid-template-columns:repeat(${n<=4?2:3},1fr)">${teamIdx().map(i=>`<div class="seat" style="background:${TEAM_BG[i-1]};color:${TEAM_COLORS[i-1]}">팀 ${i}</div>`).join('')}</div><div class="muted">교실 팀 배치 안내도</div></div>`; }
 function logBox(list,icon){ if(!list.length) return `<div class="log"><div class="muted">기록 없음</div></div>`; return `<div class="log">${list.map(l=>`<div>${icon||'•'} <span class="muted">${fmt(l.ts)}</span> ${esc(l.text)}</div>`).join('')}</div>`; }
 function boxLegend(){ return `<div class="info" style="margin-top:8px"><b>🎁 히든랜덤박스 종류</b><br>${Object.entries(BOX).map(([k,b])=>`${k}. <b>${b.name}</b> — ${b.desc}`).join('<br>')}</div>`; }
@@ -855,9 +910,12 @@ function renderStudent(){
   const ds=Object.keys(t.solo||{}).length, dp=Object.keys(t.pair||{}).length, allDone=ds>=SOLO.length&&dp>=PAIR.length;
   const left=(SOLO.length+PAIR.length)-ds-dp;
   const tcd=teamCdLeft(i);
-  const rk=ranked(), pos=rk.findIndex(r=>r.i===i), myRank=pos+1;
+  const md=mode(); const rk=ranked().filter(r=>md!=='league'||gOf(r.i)===gOf(i)), pos=rk.findIndex(r=>r.i===i), myRank=pos+1;
   const gap = pos>0 ? hpOf(rk[pos-1].t)-hp : 0;
-  const sub = myRank===1 ? '지금 1위! 지켜내자' : `지금 ${myRank}위${gap>0?` · ${myRank-1}위까지 HP ${gap}`:''}`;
+  let sub = myRank===1 ? '지금 1위! 지켜내자' : `지금 ${myRank}위${gap>0?` · ${myRank-1}위까지 HP ${gap}`:''}`;
+  if(md==='league') sub = `${groupName(i)} ` + sub;
+  if(md==='versus'){ const me=gOf(i)==='m'?MALE_TEAMS:FEMALE_TEAMS, op=gOf(i)==='m'?FEMALE_TEAMS:MALE_TEAMS; const a=sumHp(me), b=sumHp(op);
+    sub = `${groupName(i)} HP ${a} vs 상대 ${b} · ${a>b?'우리 연합이 앞서요!':a<b?'따라잡자!':'동점!'}`; }
   const exBtn=(ex,done)=>{ const c=cdLeft(i,ex.key), w=Math.max(c,tcd); const cool=fz||w||evLive();
     const pair=/\(2인\)/.test(ex.label); const reps=(ex.label.match(/(\d+(개|초))/)||[])[1]||'';
     const nm=ex.label.replace(/\s*\(2인\)/,'').replace(/\s*\d+(개|초)\s*$/,'');
@@ -899,8 +957,8 @@ function renderStudent(){
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">도전할 팀 고르기</h2><button class="sm" data-a="toggle" data-k="gameInfo" aria-label="미니게임 목록">i</button></div>
       <div class="muted" style="margin:6px 0 4px">공격권 ${t.attack||0}개 · 대기 중 ${myPendingAttacks()} · 누르면 미니게임이 랜덤으로 정해져요</div>
       <div class="info" style="margin:0 0 10px;font-size:14px"><b style="color:#2F6B3A">공격 성공 시</b> 상대 HP −${ATTACK_HP_DAMAGE}<br><b style="color:#A63A22">공격 실패 시</b> 상대 HP −${ATTACK_FAIL_HP}, 우리 자원 −${ATTACK_FAIL_RES}${t.draw?`<br><b>뽑아 둔 미니게임:</b> ${esc(t.draw.game)} (다시 뽑기 ${MAX_REROLL-(t.draw.used||0)}번 남음)`:''}</div>
-      ${S.ui.gameInfo?`<div class="info" style="margin-bottom:8px"><b>미니게임 목록</b><br>${MINIGAMES.map(g=>'· '+g).join('<br>')}</div>`:''}
-      <div class="grid g3">${teamIdx().filter(k=>k!==i).map(k=>`<button class="tgt" style="background:${TEAM_BG[k-1]};color:${TEAM_INK[k-1]}" data-a="attack" data-i="${k}" ${canAttack()?'':'disabled'}>팀 ${k}</button>`).join('')}</div>
+      ${S.ui.gameInfo?`<div class="info" style="margin-bottom:8px"><b>미니게임 목록</b><br>${gamePool().map(g=>'· '+g).join('<br>')}${mode()!=='free'?`<br><span class="muted">${esc(MODES[mode()])} 모드: ${mode()==='league'?'같은 리그 팀만':'상대 연합 팀만'} 공격할 수 있어요</span>`:''}</div>`:''}
+      <div class="grid ${teamIdx().filter(k=>canTarget(i,k)).length<=2?'g2':'g3'}">${teamIdx().filter(k=>canTarget(i,k)).map(k=>`<button class="tgt" style="background:${TEAM_BG[k-1]};color:${TEAM_INK[k-1]}" data-a="attack" data-i="${k}" ${canAttack()?'':'disabled'}>팀 ${k}</button>`).join('')}</div>
     </div>
     <div class="card"><h2>오늘 우리 팀이 키운 체력</h2>${fitBars(t)}<div class="muted" style="margin-top:6px">건강 퀴즈 정답 ${t.quizRight||0} · 페어플레이 ${t.fairplay||0}</div></div>
     <div class="card"><h2>우리 팀 기록</h2>${logBox(S.teamLogs)}</div>
@@ -916,7 +974,7 @@ function tvNow(){
   return `<div class="tv-now" role="status">${games.slice(0,3).map(g=>`<div class="tv-game"><span class="lbl"><i class="live"></i>지금 게임 진행 중</span><span class="vs">${tb(g.from)}팀 ${g.from} ${ic('sword',30)} 팀 ${g.to}${tb(g.to)}</span><b class="gname">${esc(g.game||'미니게임')}</b></div>`).join('')}${games.length>3?`<div class="muted">대기 ${games.length-3}개 더</div>`:''}</div>`;
 }
 function renderProjector(){
-  return `${evBanner()}${tvNow()}${rankRows()}
+  return `${evBanner()}${tvNow()}${rankArea()}
   <div class="cols"><div class="card"><h2>오늘의 전투 소식</h2>${newsBox(S.events,8)}</div>${requestPanel()}</div>
   <div class="card"><h2>전체 로그</h2>${logBox(S.logs)}${boxLegend()}</div>`;
 }
@@ -930,19 +988,19 @@ function renderStaff(){
 }
 function eventCard(){
   const ev=S.event;
-  const presets=`<div class="row" style="margin:6px 0">${EVENT_PRESETS.map((p,k)=>`<button class="sm" data-a="evPreset" data-k="${k}">${esc(p.title)}</button>`).join('')}</div>`;
-  const rewards=`<div class="muted">보상: ${EVENT_REWARDS.map((r,k)=>`${k+1}위${k===3?' 이하':''} ${r}`).join(' · ')}</div>`;
+  const presets=`<div class="row" style="margin:6px 0">${presetList().map((p,k)=>`<button class="sm" data-a="evPreset" data-k="${k}">${esc(p.title)}</button>`).join('')}</div>${mode()==='versus'?'<div class="muted">남녀 대결 모드: 근력 이벤트(버피·플랭크·스쿼트)는 숨겼어요.</div>':''}`;
+  const rewards = mode()==='league' ? `<div class="muted">보상 (리그별): 1위 ${LEAGUE_REWARDS[0]} · 2위 ${LEAGUE_REWARDS[1]}</div>` : `<div class="muted">보상: ${EVENT_REWARDS.map((r,k)=>`${k+1}위${k===3?' 이하':''} ${r}`).join(' · ')}</div>`;
   if(!ev) return `<div class="card"><h2>${ic('gift',28)} 깜짝 이벤트</h2><div class="muted">이벤트가 시작되면 모든 화면에 내용이 뜨고, 학생 운동 기록이 멈춰요.</div>${presets}
     <div class="grid" style="grid-template-columns:1fr 2fr"><input placeholder="이벤트 이름 (예: 버피 챌린지)" data-in="evTitle" value="${esc(S.ui.evTitle)}"><input placeholder="할 일 설명 (예: 30초 동안 팀 전원 버피!)" data-in="evDesc" value="${esc(S.ui.evDesc)}"></div>
     <div class="row" style="margin-top:8px"><button class="btn-purple" data-a="evNow">지금 시작</button><button data-a="evLater">${EVENT_DELAY_MIN}분 뒤 시작</button></div>${rewards}</div>`;
   if(ev.status==='scheduled') return `<div class="card"><h2>${ic('gift',28)} 이벤트 예약됨: ${esc(ev.title)}</h2><div class="jua" style="font-size:30px">${mmss(evSoon())} 뒤 자동 시작</div><div class="row" style="margin-top:8px"><button class="btn-purple" data-a="evGo">지금 바로 시작</button><button data-a="evCancel">예약 취소</button></div></div>`;
   const order=S.ui.evOrder||[]; const left=teamIdx().filter(i=>!order.includes(i));
   return `<div class="card" style="box-shadow:inset 0 0 0 4px #8A63C9"><h2>${ic('gift',28)} 이벤트 진행 중: ${esc(ev.title)}</h2>${ev.desc?`<div>${esc(ev.desc)}</div>`:''}
-    <h3>순위 입력: 1위 팀부터 차례로 누르세요</h3>
+    <h3>순위 입력: 1위 팀부터 차례로 누르세요${mode()==='league'?' <span class="muted">(리그 순위는 자동으로 나눠 계산돼요)</span>':''}</h3>
     <div class="rank-pick">${left.map(i=>`<button class="lg" style="border-color:${TEAM_COLORS[i-1]};color:${TEAM_INK[i-1]}" data-a="evRank" data-i="${i}">팀 ${i}</button>`).join('')||'<span class="muted">모든 팀 순위 입력 완료</span>'}</div>
-    <div class="row">${order.map((i,k)=>`<span class="badge" style="background:${TEAM_BG[i-1]};color:${TEAM_INK[i-1]}">${k+1}위 팀 ${i} · ${EVENT_REWARDS[Math.min(k,3)]}</span>`).join('')}</div>
+    <div class="row">${order.map((i,k)=>`<span class="badge" style="background:${TEAM_BG[i-1]};color:${TEAM_INK[i-1]}">${evReward(order,k).label} 팀 ${i} · ${evReward(order,k).rw}</span>`).join('')}</div>
     <div class="row" style="margin-top:10px"><button class="btn-green" data-a="evFinish" ${order.length<teamCount()?'disabled':''}>보상 지급하고 이벤트 끝내기</button><button class="sm" data-a="evUndo" ${order.length?'':'disabled'}>순위 하나 지우기</button><button class="sm btn-red" data-a="evCancel">이벤트 취소</button></div>
-    <div class="muted" style="margin-top:6px">1위의 히든랜덤박스는 승인 패널로 들어가요 (스태프·교사가 승인하면 열려요).</div></div>`;
+    <div class="muted" style="margin-top:6px">히든랜덤박스 보상은 승인 패널로 들어가요 (스태프·교사가 승인하면 열려요).</div></div>`;
 }
 const TEACHER_SECTIONS = { requests:'승인 요청 패널', teams:'팀 현황 (팀 1~4)', control:'교사 전용 자원 / 능력 조정', event:'깜짝 이벤트', qr:'접속 코드 (QR·링크)', random:'랜덤 팀 편성', logs:'전체 로그 · 전투 소식' };
 const TEACHER_ORDER_DEFAULT = ['requests','teams','control','event','qr','random','logs'];
@@ -955,6 +1013,10 @@ function layoutPanel(){ const o=teacherOrder();
   return `<div class="card" style="box-shadow:inset 0 0 0 3px #3A2A1E"><div class="row" style="justify-content:space-between"><h2 style="margin:0">교사 화면 조정하기</h2><span class="row"><button class="sm" data-a="layoutReset">기본 순서로</button><button class="sm btn-dark" data-a="toggle" data-k="layoutOpen">완료</button></span></div>
   <div class="muted" style="margin:6px 0 10px">▲▼ 버튼으로 칸의 위치를 바꿔요. 이 컴퓨터(브라우저)에 저장돼서 다음에도 그대로 보여요.</div>
   ${o.map((k,i)=>`<div class="pend"><span><b class="jua" style="font-size:18px">${i+1}.</b> ${TEACHER_SECTIONS[k]}</span><span class="row"><button class="sm" data-a="secUp" data-k="${k}" ${i===0?'disabled':''} aria-label="${TEACHER_SECTIONS[k]} 위로">▲ 위로</button><button class="sm" data-a="secDown" data-k="${k}" ${i===o.length-1?'disabled':''} aria-label="${TEACHER_SECTIONS[k]} 아래로">▼ 아래로</button></span></div>`).join('')}</div>`; }
+function modeBox(){ const n4=teamCount()===4, m=mode();
+  return `<div class="info modebox" style="margin-bottom:10px;background:${m==='free'?'#FFF7EC':m==='league'?'#EAF2FB':'#FDEDEE'}"><div class="jua" style="font-size:22px">⚔️ 대결 모드 <span class="muted" style="font-family:inherit;font-size:14px">(남자 = 팀 1·2 · 여자 = 팀 3·4)</span></div>
+    <div class="row" style="margin-top:6px">${Object.entries(MODES).map(([k,v])=>`<button class="sm ${m===k?'btn-dark':''}" data-a="setMode" data-k="${k}" ${!n4&&k!=='free'?'disabled':''}>${v}</button>`).join('')}</div>
+    <div style="margin-top:6px;font-weight:700">${MODE_DESC[m]}</div>${n4?'':'<div class="muted">리그·남녀 대결 모드는 4팀일 때만 쓸 수 있어요.</div>'}</div>`; }
 function renderTeacher(){
   const m=S.meta||{}; const ct=S.ui.controlTeam; const t=T(ct); const fz=frozen(ct);
   const sel=(name,val,skipA)=>`<select data-in="${name}">${teamIdx().map(i=>`<option value="${i}" ${val==i?'selected':''}>팀 ${i}</option>`).join('')}</select>`;
@@ -963,6 +1025,7 @@ function renderTeacher(){
     requests:()=>`  ${requestPanel()}`,
     teams:()=>`  <div class="grid" style="margin-bottom:14px;grid-template-columns:repeat(${Math.min(teamCount(),3)},1fr)">${teamIdx().map(i=>teamCard(i)).join('')}</div>`,
     control:()=>`  <div class="card"><h2>교사 전용 자원 / 능력 조정</h2>
+    ${modeBox()}
     <div class="row" style="margin-bottom:8px"><span class="muted">대상 팀:</span>${teamIdx().map(i=>`<button class="sm ${ct===i?'btn-blue':''}" data-a="ctrl" data-i="${i}">팀 ${i}</button>`).join('')}</div>
     <div class="tiles">
       <div class="tile t-res"><div class="nm">${ic('mineral',26)} 자원</div><div class="n">${t.resource||0}</div><div class="bt">${tb('resource',-5)}${tb('resource',-1)}${tb('resource',1)}${tb('resource',5)}</div></div>
@@ -987,13 +1050,14 @@ function renderTeacher(){
     logs:()=>`  <div class="cols"><div class="card"><h2>전체 로그</h2>${logBox(S.logs)}${boxLegend()}</div><div class="card"><h2>전투 소식</h2>${newsBox(S.events,10)}</div></div>`
   };
   return `<div class="card"><div class="row" style="justify-content:space-between">
-    <div><h2 style="margin:0">교사용 대시보드</h2><div class="muted">${m.status==='ended'?'<span class="badge b-red">종료됨</span>':'<span class="badge b-green">진행 중</span>'}</div></div>
+    <div><h2 style="margin:0">교사용 대시보드</h2><div class="muted">${m.status==='ended'?'<span class="badge b-red">종료됨</span>':'<span class="badge b-green">진행 중</span>'} <span class="badge" style="background:${mode()==='free'?'#F5E3CF':mode()==='league'?'#DCE8F7':'#FADBD7'};color:#3A2A1E">${MODES[mode()]}</span></div></div>
     <div class="row"><button class="btn-purple sm" data-a="toggle" data-k="asTeamOpen">학생 팀 들어가기</button><button class="btn-yellow sm" data-a="lock">${m.lock===false?'🔓 잠금 해제 (학생: 팀 선택 가능)':'🔒 잠금 (학생: 자기 팀만)'}</button><button class="sm btn-green" data-a="endSave" ${S.ui.saving?'disabled':''}>${S.ui.saving?'저장 중…':'🏁 게임 종료 & 결과 저장'}</button><button class="sm btn-dark" data-a="toggle" data-k="layoutOpen">${S.ui.layoutOpen?'화면 조정 닫기':'교사 화면 조정하기'}</button><button class="sm" data-a="dl">로그 저장</button><button class="sm" data-a="reset">초기화</button><button class="sm btn-red" data-a="delete">방 삭제</button></div>${S.ui.asTeamOpen?`<div class="asbar"><b>어느 팀 학생 화면으로 들어갈까요?</b>${teamIdx().map(i=>`<button class="sm" style="border-color:${TEAM_COLORS[i-1]};color:${TEAM_INK[i-1]}" data-a="asTeam" data-i="${i}">팀 ${i}</button>`).join('')}<span class="muted">학생 화면을 그대로 보고 대신 조작할 수 있어요. 조작한 기록에는 '(교사 조작)'이 붙어요.</span></div>`:''}</div></div>
   ${S.ui.layoutOpen?layoutPanel():''}
   ${teacherOrder().map(k=>SEC[k]?SEC[k]():'').join('\n')}`;
 }
 
 function render(){
+  applyModeColors();
   try{ document.documentElement.style.setProperty('--ph', (-(performance.now()/1000)).toFixed(3)+'s'); document.body.classList.toggle('still', !!S.ui.still); }catch(_){}
   let body='';
   if(S.view==='home') body=renderHome();
@@ -1044,7 +1108,7 @@ document.addEventListener('click', async e=>{
       case 'fairplay': await fairplay(parseInt(d.i), S.ui.fpReason||FAIRPLAY_REASONS[0]); break;
       case 'quizEvery': await roomRef('meta/quizEvery').set(parseInt(d.k)); flash(parseInt(d.k)?`운동 ${d.k}번마다 퀴즈`:'퀴즈 끄기'); break;
       case 'makePin': await roomRef('meta/staffPin').set(String(Math.floor(1000+Math.random()*9000))); break;
-      case 'evPreset': { const pr=EVENT_PRESETS[parseInt(d.k)]; S.ui.evTitle=pr.title; S.ui.evDesc=pr.desc; render(); break; }
+      case 'evPreset': { const pr=presetList()[parseInt(d.k)]; if(!pr) break; S.ui.evTitle=pr.title; S.ui.evDesc=pr.desc; render(); break; }
       case 'evNow': await startEvent(0); break;
       case 'evLater': await startEvent(EVENT_DELAY_MIN); break;
       case 'evGo': await goLive(); break;
@@ -1063,6 +1127,7 @@ document.addEventListener('click', async e=>{
       case 'modalPick': { const m=S.ui.teacherModal; S.ui.teacherModal=null; if(m.type==='swap') await swapResources(m.team,parseInt(d.i)); else await freezeTeam(parseInt(d.i)); render(); break; }
       case 'modalClose': S.ui.teacherModal=null; render(); break;
       case 'lock': toggleLock(); break;
+      case 'setMode': setMode(d.k); break;
       case 'shuffle': shuffleTeams(); break;
       case 'reset': await resetRoom(); break;
       case 'delete': await deleteRoom(); break;
