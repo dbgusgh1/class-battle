@@ -258,7 +258,7 @@
 <div id="app"></div>
 <div id="err"></div>
 <script>
-/* 수정본 v9.3 (2026-12-10): 공격 성공 상대 HP -3 · 실패 상대 HP -2 / v9.2 (2026-12-10): 올클리어 보상 HP +1 · 자원생산 정지 1분 / v9.1 (2026-12-10): 서버 신호를 모아 한 번에 그려 느린 폰 랙 줄이기 / v9.0 (2026-12-08): 대결 모드 3종(자유 / 남녀 리그 / 남녀 대결 연합) · 남녀 색 구분 · 남녀 대결 시 팔씨름·발씨름 제외 · 한발 균형 이벤트 / v8.8 (2026-12-02): 교사 화면 건강 퀴즈 관문 안내 강화 / v8.7 (2026-12-02): 건강 퀴즈 정답 시 자원 +1 / v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
+/* 수정본 v9.4 (2026-12-10): 교사 '최근에 연 방' 목록(최대 20개)에서 골라 다시 열기 / v9.3 (2026-12-10): 공격 성공 상대 HP -3 · 실패 상대 HP -2 / v9.2 (2026-12-10): 올클리어 보상 HP +1 · 자원생산 정지 1분 / v9.1 (2026-12-10): 서버 신호를 모아 한 번에 그려 느린 폰 랙 줄이기 / v9.0 (2026-12-08): 대결 모드 3종(자유 / 남녀 리그 / 남녀 대결 연합) · 남녀 색 구분 · 남녀 대결 시 팔씨름·발씨름 제외 · 한발 균형 이벤트 / v8.8 (2026-12-02): 교사 화면 건강 퀴즈 관문 안내 강화 / v8.7 (2026-12-02): 건강 퀴즈 정답 시 자원 +1 / v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
 /* =====================================================================
    ① 설정 — 다른 선생님께 공유할 때는 이 블록만 바꾸면 됩니다.
    ===================================================================== */
@@ -446,8 +446,20 @@ async function newRoomCode(){ for(let k=0;k<8;k++){ const c=genCode(); const ex=
 function baseUrl(){ return location.origin + location.pathname; }
 function teamUrl(i){ return `${baseUrl()}?room=${S.code}&pass=${encodeURIComponent(S.pass)}&team=${i}`; }
 function projUrl(){ return `${baseUrl()}?room=${S.code}&pass=${encodeURIComponent(S.pass)}&view=projector`; }
-function saveLastRoom(code,pass){ try{ localStorage.setItem('cb_lastRoom', JSON.stringify({code,pass,className:(S.meta&&S.meta.className)||S.ui.className||'',at:Date.now()})); }catch(_){} }
-function lastRoom(){ try{ return JSON.parse(localStorage.getItem('cb_lastRoom')||'null'); }catch(_){ return null; } }
+// v9.4: 최근에 연 방을 여러 개(최대 20개) 기억 — 이 기기(브라우저)에만 저장됨
+const ROOM_HISTORY_MAX = 20;
+function roomHistory(){ let a=[]; try{ a=JSON.parse(localStorage.getItem('cb_rooms')||'[]'); if(!Array.isArray(a)) a=[]; }catch(_){ a=[]; }
+  try{ const old=JSON.parse(localStorage.getItem('cb_lastRoom')||'null'); if(old&&old.code&&!a.some(r=>r.code===old.code)) a.push(old); }catch(_){}
+  return a.filter(r=>r&&r.code).sort((x,y)=>(y.at||0)-(x.at||0)).slice(0,ROOM_HISTORY_MAX); }
+function saveRoomHistory(a){ try{ localStorage.setItem('cb_rooms', JSON.stringify(a.slice(0,ROOM_HISTORY_MAX))); localStorage.removeItem('cb_lastRoom'); }catch(_){} }
+function saveLastRoom(code,pass){ const prev=roomHistory().find(r=>r.code===code)||{};
+  const item={code,pass,className:(S.meta&&S.meta.className)||S.ui.className||prev.className||'',teamCount:(S.meta&&S.meta.teamCount)||parseInt(S.ui.newTeams)||prev.teamCount||'',createdAt:prev.createdAt||Date.now(),at:Date.now()};
+  saveRoomHistory([item,...roomHistory().filter(r=>r.code!==code)]); }
+function forgetRoom(code){ saveRoomHistory(roomHistory().filter(r=>r.code!==code)); }
+function lastRoom(){ return roomHistory()[0]||null; }
+function fmtDay(t){ if(!t) return ''; const d=new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+function roomListHtml(){ const a=roomHistory(); if(!a.length) return '';
+  return `<div style="margin-bottom:8px"><button class="sm" data-a="toggleRooms">${S.ui.roomsOpen?'▲ 최근에 연 방 닫기':`▼ 최근에 연 방 보기 (${a.length}개)`}</button>${S.ui.roomsOpen?`<div class="room-list" style="margin-top:6px;display:flex;flex-direction:column;gap:6px">${a.map(r=>`<div class="row" style="justify-content:space-between;border:1px solid #d9d3c4;border-radius:10px;padding:6px 10px;background:#fffdf7"><span><b>${esc(r.className||'학급 미입력')}</b> · ${esc(r.code)}${r.teamCount?` · ${esc(String(r.teamCount))}팀`:''} <span class="muted">· 마지막 ${fmtDay(r.at)}</span></span><span class="row"><button class="sm btn-blue" data-a="pickRoom" data-code="${esc(r.code)}">이 방 열기</button><button class="sm" data-a="forgetRoom" data-code="${esc(r.code)}" aria-label="목록에서 지우기">×</button></span></div>`).join('')}<div class="muted" style="font-size:12px">이 기기(브라우저)에서 연 방만 보여요 · ×는 목록에서만 지우고 방은 그대로예요</div></div>`:''}</div>`; }
 async function teacherReopen(){
   const code=(S.ui.reCode||'').trim().toUpperCase(), pass=(S.ui.rePass||'').trim();
   if(!code){ alert('다시 열 방의 방 코드를 입력해 주세요.'); return; }
@@ -890,7 +902,7 @@ function renderHome(){
   <div class="card"><h2>교사</h2>
     <details ${S.ui.teacherOpen?'open':''}><summary>교사 메뉴 열기</summary>
     <div style="margin-top:10px"><h3>새 방 만들기</h3><div class="grid g3"><input placeholder="학급 (예: 1-3)" data-in="className" value="${esc(S.ui.className)}"><select data-in="newTeams">${Array.from({length:MAX_TEAMS-MIN_TEAMS+1},(_,i)=>i+MIN_TEAMS).map(n=>`<option value="${n}" ${S.ui.newTeams==n?'selected':''}>${n}팀</option>`).join('')}</select><input placeholder="방 비밀번호" data-in="newPass" value="${esc(S.ui.newPass)}"></div><div style="margin-top:8px"><button class="btn-blue" data-a="createRoom">방 만들기</button></div>
-    <h3>기존 방 다시 열기</h3>${(()=>{ const r=lastRoom(); return r&&r.code?`<div class="row" style="margin-bottom:6px"><span class="muted">최근 방:</span><button class="sm" data-a="useLast">${esc(r.className?r.className+' · ':'')}${esc(r.code)} 불러오기</button></div>`:''; })()}<div class="grid g2"><input placeholder="방 코드 6자리 (예: 384725)" data-in="reCode" value="${esc(S.ui.reCode||'')}" inputmode="numeric" autocomplete="off" style="text-transform:uppercase" aria-label="다시 열 방 코드"><input placeholder="방 비밀번호" data-in="rePass" value="${esc(S.ui.rePass||'')}" aria-label="다시 열 방 비밀번호"></div><div style="margin-top:8px"><button class="btn-blue" data-a="joinTeacher">교사로 들어가기</button></div><div class="muted" style="margin-top:4px">방 코드와 방 비밀번호를 넣고 누르면, 마지막에 교사 비밀번호를 물어봐요.</div></div></details></div></div>
+    <h3>기존 방 다시 열기</h3>${roomListHtml()}<div class="grid g2"><input placeholder="방 코드 6자리 (예: 384725)" data-in="reCode" value="${esc(S.ui.reCode||'')}" inputmode="numeric" autocomplete="off" style="text-transform:uppercase" aria-label="다시 열 방 코드"><input placeholder="방 비밀번호" data-in="rePass" value="${esc(S.ui.rePass||'')}" aria-label="다시 열 방 비밀번호"></div><div style="margin-top:8px"><button class="btn-blue" data-a="joinTeacher">교사로 들어가기</button></div><div class="muted" style="margin-top:4px">방 코드와 방 비밀번호를 넣고 누르면, 마지막에 교사 비밀번호를 물어봐요.</div></div></details></div></div>
   <div class="muted center">인터넷 연결 필요 · 같은 주소를 교사·관전자·학생이 모두 사용합니다</div>`;
 }
 
@@ -1088,6 +1100,9 @@ document.addEventListener('click', async e=>{
       case 'joinProjector': await joinRoom(S.ui.joinCode,S.ui.joinPass,'projector'); break;
       case 'joinTeacher': await teacherReopen(); break;
       case 'useLast': { const r=lastRoom(); if(r){ S.ui.reCode=r.code; S.ui.rePass=r.pass||''; S.ui.teacherOpen=true; render(); } break; }
+      case 'toggleRooms': S.ui.roomsOpen=!S.ui.roomsOpen; S.ui.teacherOpen=true; render(); break;
+      case 'pickRoom': { const r=roomHistory().find(x=>x.code===d.code); if(r){ S.ui.reCode=r.code; S.ui.rePass=r.pass||''; S.ui.teacherOpen=true; render(); await teacherReopen(); } break; }
+      case 'forgetRoom': { if(confirm(`${d.code} 방을 목록에서 지울까요? (방 자체는 지워지지 않아요)`)){ forgetRoom(d.code); render(); } break; }
       case 'fullscreen': toggleFullscreen(); break;
       case 'still': S.ui.still=!S.ui.still; try{ localStorage.setItem('cb_still', S.ui.still?'1':''); }catch(_){} render(); break;
       case 'asTeam': S.team=parseInt(d.i); S.view='student'; S.teamLogs=[]; S.ui.asTeamOpen=false; S.ui.popupGame=null; S.ui.popupTarget=null; subscribe(); break;
