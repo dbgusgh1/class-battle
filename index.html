@@ -278,7 +278,7 @@
 <div id="app"></div>
 <div id="err"></div>
 <script>
-/* 수정본 v9.11 (2026-12-10): 현상금(혼자 1위인 팀에 🎯, 공격 성공 시 공격팀 자원 +3) / v9.10 (2026-12-10): 전원 릴레이 보상(HP +1) · 반 전체 협동 미션(운동 자원 100마다 모든 팀 HP +1) · PEAK 사이렌 · 경기 종료 결과 카드 / v9.9 (2026-12-10): 히든랜덤박스 8종(6번 DOUBLE 2분간 자원 2배 · 7번 FAIL · 8번 HEAL) · PEAK 자동 켜기 ON/OFF · MVP는 이름만 / v9.8 (2026-12-10): 경기 타이머 10·20·30분(남은 5·7분에 PEAK 자동 ON + 경고창) · 꼴찌 팀 랜덤박스 역전 찬스(1~4번만, 4번 최다) · 자원 10개마다 운동 MVP 이름 기록 / v9.7 (2026-12-10): PEAK 중 공격 실패 대미지 = PEAK 대미지-1 · 페어플레이 6장 제한은 스태프만(교사 자유) / v9.6 (2026-12-10): PEAK 모드(교사 ON/OFF · 공격 성공 대미지 4~8 선택 · HP 0 팀은 자원 30으로 HP 2 부활 · 안내창) / v9.5 (2026-12-10): 페어플레이 카드 1장 = 자원 +1, 팀당 최대 6장 · 사유에 스포츠맨십 / v9.4 (2026-12-10): 교사 '최근에 연 방' 목록(최대 20개)에서 골라 다시 열기 / v9.3 (2026-12-10): 공격 성공 상대 HP -3 · 실패 상대 HP -2 / v9.2 (2026-12-10): 올클리어 보상 HP +1 · 자원생산 정지 1분 / v9.1 (2026-12-10): 서버 신호를 모아 한 번에 그려 느린 폰 랙 줄이기 / v9.0 (2026-12-08): 대결 모드 3종(자유 / 남녀 리그 / 남녀 대결 연합) · 남녀 색 구분 · 남녀 대결 시 팔씨름·발씨름 제외 · 한발 균형 이벤트 / v8.8 (2026-12-02): 교사 화면 건강 퀴즈 관문 안내 강화 / v8.7 (2026-12-02): 건강 퀴즈 정답 시 자원 +1 / v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
+/* 수정본 v9.12 (2026-12-11): 랜덤 팀 편성에 결번 적기(누른 번호는 빼고 섞기) / v9.11 (2026-12-10): 현상금(혼자 1위인 팀에 🎯, 공격 성공 시 공격팀 자원 +3) / v9.10 (2026-12-10): 전원 릴레이 보상(HP +1) · 반 전체 협동 미션(운동 자원 100마다 모든 팀 HP +1) · PEAK 사이렌 · 경기 종료 결과 카드 / v9.9 (2026-12-10): 히든랜덤박스 8종(6번 DOUBLE 2분간 자원 2배 · 7번 FAIL · 8번 HEAL) · PEAK 자동 켜기 ON/OFF · MVP는 이름만 / v9.8 (2026-12-10): 경기 타이머 10·20·30분(남은 5·7분에 PEAK 자동 ON + 경고창) · 꼴찌 팀 랜덤박스 역전 찬스(1~4번만, 4번 최다) · 자원 10개마다 운동 MVP 이름 기록 / v9.7 (2026-12-10): PEAK 중 공격 실패 대미지 = PEAK 대미지-1 · 페어플레이 6장 제한은 스태프만(교사 자유) / v9.6 (2026-12-10): PEAK 모드(교사 ON/OFF · 공격 성공 대미지 4~8 선택 · HP 0 팀은 자원 30으로 HP 2 부활 · 안내창) / v9.5 (2026-12-10): 페어플레이 카드 1장 = 자원 +1, 팀당 최대 6장 · 사유에 스포츠맨십 / v9.4 (2026-12-10): 교사 '최근에 연 방' 목록(최대 20개)에서 골라 다시 열기 / v9.3 (2026-12-10): 공격 성공 상대 HP -3 · 실패 상대 HP -2 / v9.2 (2026-12-10): 올클리어 보상 HP +1 · 자원생산 정지 1분 / v9.1 (2026-12-10): 서버 신호를 모아 한 번에 그려 느린 폰 랙 줄이기 / v9.0 (2026-12-08): 대결 모드 3종(자유 / 남녀 리그 / 남녀 대결 연합) · 남녀 색 구분 · 남녀 대결 시 팔씨름·발씨름 제외 · 한발 균형 이벤트 / v8.8 (2026-12-02): 교사 화면 건강 퀴즈 관문 안내 강화 / v8.7 (2026-12-02): 건강 퀴즈 정답 시 자원 +1 / v8.6 (2026-12-02): 알림창 깜빡임 수정 / 다시 뽑기 2번 고정 / 공격 규칙 안내 / 스태프 A·B 전체 팀 승인 / v8.5 (2026-12-02): 관전자 상단에 큰 교실 배치도 / 교사 '학생 팀 들어가기' / v8.4 (2026-12-02): 교사 대시보드 순서 변경 + '교사 화면 조정하기' / v8.3 (2026-12-02): 깜짝 이벤트 예시 문구 수정 / v8.2 (2026-12-02): 방 코드 숫자 6자리(2~9) / v8.1 (2026-12-02): 교사 '기존 방 다시 열기'에 방 코드 입력칸·최근 방 불러오기 / v8 (2026-11-23): 스태프 A·B 승인 / 공격 실패 규칙 / 교사 이벤트 / 건강 퀴즈 관문 / 체력 요소·페어플레이 / v7: 학생 탭 '지금 게임 진행 중/자원 모으는 중' 상태판 + TV 진행 중 배너 / v6: 운동 카드에 움직이는 픽토그램 / v5: 아이콘 세트(칼·방패·미네랄·하트) / v4: 전체화면 버튼(F키) / v3 (2026-11-16): 노을 운동장 디자인 적용 / v2: 승인·취소 연타 방지 / 운동 버튼 대기시간 / 로그인 후 입장 / 방 코드 오류 안내 */
 /* =====================================================================
    ① 설정 — 다른 선생님께 공유할 때는 이 블록만 바꾸면 됩니다.
    ===================================================================== */
@@ -903,9 +903,17 @@ async function finishEvent(){
   await roomRef('event').remove(); S.ui.evOrder=[]; flash('이벤트 보상 지급!');
 }
 function toggleLock(){ roomRef('meta/lock').set(!(S.meta&&S.meta.lock)); }
+// v9.12 결번: 누른 번호는 섞기에서 빠져요
+function absentSet(n){ const a=S.ui.absent||{}; return new Set(Object.keys(a).filter(k=>a[k]).map(Number).filter(x=>x>=1&&x<=(n||999))); }
+function toggleAbsent(k){ S.ui.absent=S.ui.absent||{}; S.ui.absent[k]=!S.ui.absent[k]; S.ui.randomTeams=null; render(); }
+function absentPanel(){
+  const n=Math.max(1,parseInt(S.ui.students)||30), ab=absentSet(n);
+  const chips=Array.from({length:n},(_,i)=>i+1).map(k=>{ const on=ab.has(k); return `<button class="sm" data-a="absent" data-k="${k}" aria-pressed="${on}" style="min-width:44px;${on?'background:#E5484D;color:#fff;border-color:#E5484D;text-decoration:line-through':''}">${k}</button>`; }).join('');
+  return `<div class="info" style="margin-top:8px"><b>✏️ 결번 고르기</b> <span class="muted">— 빠질 번호를 누르세요 (다시 누르면 취소)</span><div class="row" style="gap:6px;margin-top:6px">${chips}</div><div style="margin-top:6px">결번 <b>${ab.size}명</b>${ab.size?` (${[...ab].sort((a,b)=>a-b).join(', ')})`:''} → 섞는 학생 <b>${n-ab.size}명</b> ${ab.size?'<button class="sm" data-a="absentClear">결번 모두 지우기</button>':''}</div></div>`;
+}
 function shuffleTeams(){
   const n=Math.max(1,parseInt(S.ui.students)||30), npc=Math.max(0,parseInt(S.ui.npc)||0), tc=teamCount();
-  const st=Array.from({length:n},(_,i)=>i+1);
+  const ab=absentSet(n), st=Array.from({length:n},(_,i)=>i+1).filter(x=>!ab.has(x));
   for(let i=st.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [st[i],st[j]]=[st[j],st[i]]; }
   const npcList=st.slice(0,npc), rest=st.slice(npc), teams=Array.from({length:tc},()=>[]);
   rest.forEach((s,i)=>teams[i%tc].push(s)); teams.forEach(t=>t.sort((a,b)=>a-b));
@@ -1211,8 +1219,8 @@ function renderTeacher(){
     qr:()=>`  <div class="card"><details ${S.ui.qrOpen?'open':''}><summary>📱 접속 QR코드 / 링크 <span class="muted">(학생 태블릿 카메라로 찍으면 바로 자기 팀으로 들어옵니다)</span> <span class="roomkey">방 코드 <b>${S.code}</b> · 비밀번호 <b>${esc(S.pass)}</b></span></summary>
     <div class="qrwrap">${teamIdx().map(i=>`<div class="qrbox"><b style="color:${TEAM_COLORS[i-1]}">팀 ${i}</b><div class="qr" data-url="${esc(teamUrl(i))}"></div><button class="sm" data-a="copy" data-url="${esc(teamUrl(i))}">링크 복사</button></div>`).join('')}<div class="qrbox"><b>관전자(프로젝터)</b><div class="qr" data-url="${esc(projUrl())}"></div><button class="sm" data-a="copy" data-url="${esc(projUrl())}">링크 복사</button></div>${m.staffPin?['A','B'].map(l=>`<div class="qrbox" style="background:#E3F1E4"><b style="color:#2F6B3A">스태프 ${l} (모든 팀)</b><div class="qr" data-url="${esc(staffUrl(l))}"></div><button class="sm" data-a="copy" data-url="${esc(staffUrl(l))}">링크 복사</button></div>`).join(''):`<div class="qrbox"><b>스태프</b><button class="sm btn-green" data-a="makePin">스태프 QR 만들기</button></div>`}</div>
     ${location.protocol==='file:'?'<div class="warn" style="margin-top:8px">지금은 파일을 직접 연 상태라 QR이 다른 기기에서 열리지 않습니다. 인터넷에 올린 주소로 열어야 QR이 작동합니다.</div>':''}</details></div>`,
-    random:()=>`  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🔀 랜덤 팀 편성</h2><span class="row"><input type="number" min="1" max="60" style="width:80px" data-in="students" value="${S.ui.students}" title="학생 수"> 명 중 NPC <input type="number" min="0" max="30" style="width:70px" data-in="npc" value="${S.ui.npc}"> 명 <button class="btn-dark sm" data-a="shuffle">섞기</button></span></div>
-    <div class="muted">학생 번호를 무작위로 섞어 NPC를 먼저 뽑고, 나머지를 ${teamCount()}개 팀에 고르게 나눕니다.</div>
+    random:()=>`  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🔀 랜덤 팀 편성</h2><span class="row"><button class="sm ${absentSet(parseInt(S.ui.students)||30).size?'btn-red':''}" data-a="toggle" data-k="absentOpen">결번 적기${absentSet(parseInt(S.ui.students)||30).size?` (${absentSet(parseInt(S.ui.students)||30).size})`:''}</button><input type="number" min="1" max="60" style="width:80px" data-in="students" value="${S.ui.students}" title="학생 수"> 명 중 NPC <input type="number" min="0" max="30" style="width:70px" data-in="npc" value="${S.ui.npc}"> 명 <button class="btn-dark sm" data-a="shuffle">섞기</button></span></div>
+    <div class="muted">학생 번호를 무작위로 섞어 NPC를 먼저 뽑고, 나머지를 ${teamCount()}개 팀에 고르게 나눕니다. 결번은 빼고 섞어요.</div>${S.ui.absentOpen?absentPanel():''}
     ${S.ui.randomTeams?`<div class="grid gauto" style="margin-top:8px">${S.ui.randomTeams.teams.map((arr,k)=>`<div class="info" style="border-color:${TEAM_COLORS[k]}"><b style="color:${TEAM_COLORS[k]}">팀 ${k+1}</b> (${arr.length}명)<br>${arr.join(', ')||'—'}</div>`).join('')}<div class="info"><b>NPC</b> (${S.ui.randomTeams.npc.length}명)<br>${S.ui.randomTeams.npc.join(', ')||'—'}</div></div>`:''}</div>`,
     logs:()=>`  <div class="cols"><div class="card"><h2>전체 로그</h2>${logBox(S.logs)}${boxLegend()}</div><div class="card"><h2>전투 소식</h2>${newsBox(S.events,10)}</div></div>`
   };
@@ -1320,6 +1328,8 @@ document.addEventListener('click', async e=>{
       case 'peakSeen': S.ui.peakSeen=true; render(); break;
       case 'peakHelp': S.ui.peakSeen=false; render(); break;
       case 'shuffle': shuffleTeams(); break;
+      case 'absent': toggleAbsent(d.k); break;
+      case 'absentClear': S.ui.absent={}; S.ui.randomTeams=null; render(); break;
       case 'reset': await resetRoom(); break;
       case 'delete': await deleteRoom(); break;
       case 'endSave': await endAndSave(); break;
@@ -1333,7 +1343,7 @@ document.addEventListener('focusin', e=>{ if(e.target && e.target.id==='mvpName'
 document.addEventListener('focusout', e=>{ if(e.target && e.target.id==='mvpName') S._holdRender=false; });
 document.addEventListener('keydown', e=>{ if(e.target && e.target.id==='mvpName' && e.key==='Enter' && !e.isComposing){ e.preventDefault(); S.ui.mvpName=e.target.value; S._holdRender=false; submitMvp(); } });
 document.addEventListener('input', e=>{ const el=e.target; if(el.dataset && el.dataset.in){ S.ui[el.dataset.in]=el.value; } });
-document.addEventListener('change', e=>{ const el=e.target; if(el.dataset && el.dataset.in && el.tagName==='SELECT'){ S.ui[el.dataset.in]=el.value; render(); } });
+document.addEventListener('change', e=>{ const el=e.target; if(el.dataset && el.dataset.in && (el.tagName==='SELECT'||el.dataset.in==='students')){ S.ui[el.dataset.in]=el.value; render(); } });
 document.addEventListener('toggle', e=>{ if(e.target.tagName==='DETAILS'){ const s=e.target.querySelector('summary'); if(s && s.textContent.includes('QR')) S.ui.qrOpen=e.target.open; if(s && s.textContent.includes('교사 메뉴')) S.ui.teacherOpen=e.target.open; } }, true);
 setInterval(()=>{
   if(!S.role) return;
